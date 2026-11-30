@@ -50,6 +50,18 @@ DESCRIPTION:Encuentro a las 8:45 en la entrada de la reserva\; salida a las
 URL:https://www.instagram.com/p/DgL-m9wNz9Q/
 END:VEVENT
 BEGIN:VEVENT
+UID:coabragado-2026-12-05-2026-12-05@salidas-de-aves
+DTSTAMP:20261130T213001Z
+DTSTART:20261205T120000Z
+DTEND:20261205T150000Z
+SUMMARY:Salida de observación de aves - última del año (@coabragado)
+LOCATION:Luna Creciente\, Bragado\, Buenos Aires
+DESCRIPTION:Gratuita y abierta\; inscripción a través del link de la bio\
+ ; traer gorra\, calzado cómodo\, repelente\, protector solar y agua.\nPub
+ licación: https://www.instagram.com/p/DgYX8yylkx0/
+URL:https://www.instagram.com/p/DgYX8yylkx0/
+END:VEVENT
+BEGIN:VEVENT
 UID:coaloberia-2026-11-28-2026-11-28@salidas-de-aves
 DTSTAMP:20261124T221752Z
 DTSTART:20261128T113000Z
