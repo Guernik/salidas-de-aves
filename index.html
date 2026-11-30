@@ -17,33 +17,29 @@
     <div class="intro">
       <h1>Salidas de aves</h1>
       <p class="lede">Próximas salidas de observación y fotografía de aves en Argentina.</p>
-      <p class="cta">
-        <a class="btn subscribe" href="data/salidas.ics">
-          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10H21M8 3V7M16 3V7"/></svg>
-          Suscribirse al calendario
-        </a>
-        <span class="hand">Google, Apple u Outlook</span>
-      </p>
-      <p class="byline">Creado por Emilio Guernik · <a href="acerca.html">Acerca de este sitio</a></p>
     </div>
-    <figure class="plate hero">
+    <div class="top-aside">
+      <a class="btn subscribe" href="data/salidas.ics" title="Google, Apple u Outlook">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10H21M8 3V7M16 3V7"/></svg>
+        Suscribirse al calendario
+      </a>
       <img class="bird" src="images/birds/tero.webp" width="582" height="640" alt="Lámina de un tero, por Henrik Grönvold (1920)">
-      <figcaption class="hand">tero<br>(Vanellus chilensis)</figcaption>
-    </figure>
+    </div>
   </header>
 
   <main class="wrap">
     <form class="toolbar" role="search" onsubmit="return false">
-      <label class="field grow">
-        <span>Buscar</span>
-        <input id="q" type="search" placeholder="Lugar, título o club" autocomplete="off">
+      <label class="search">
+        <span class="sr-only">Buscar</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input id="q" type="search" placeholder="Buscar lugar, título o club" autocomplete="off">
       </label>
       <label class="field">
-        <span>Club</span>
-        <select id="club"><option value="">Todos</option></select>
+        <span class="sr-only">Club</span>
+        <select id="club"><option value="">Todos los clubes</option></select>
       </label>
       <label class="field" id="when-field">
-        <span>Cuándo</span>
+        <span class="sr-only">Cuándo</span>
         <select id="when">
           <option value="">Cualquier fecha</option>
           <option value="weekend">Este fin de semana</option>
@@ -59,6 +55,14 @@
 
     <div class="status">
       <p id="count" aria-live="polite"></p>
+      <div class="layout-toggle" role="group" aria-label="Mostrar como">
+        <button type="button" data-layout="grid" aria-pressed="true" aria-label="Grilla" title="Grilla">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></svg>
+        </button>
+        <button type="button" data-layout="list" aria-pressed="false" aria-label="Lista" title="Lista">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6H20M9 12H20M9 18H20"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg>
+        </button>
+      </div>
     </div>
 
     <div class="layout">
@@ -79,19 +83,7 @@
           <p class="hand legend">los días en verde tienen salidas: tocá uno para verlas</p>
         </section>
 
-        <section class="panel invite perched">
-          <img class="bird perch left" src="images/birds/carancho.webp" width="581" height="640" alt="Lámina de un carancho, por Henrik Grönvold (1920)">
-          <h2>Que te lleguen solas</h2>
-          <p>Suscribite al calendario y cada salida nueva aparece en tu agenda.</p>
-          <a class="btn subscribe" href="data/salidas.ics">Suscribirse</a>
-        </section>
-
-        <section class="panel contact perched">
-          <img class="bird perch" src="images/birds/lechucita-vizcachera.webp" width="586" height="640" alt="Lámina de dos lechucitas vizcacheras, por Henrik Grönvold (1920)">
-          <h2>¿Dudas o sugerencias?</h2>
-          <p>¿Falta un club, hay un error en una salida o se te ocurre algo para mejorar?</p>
-          <p>Contactame: <a href="mailto:aves@emilioguernik.com">aves@emilioguernik.com</a></p>
-        </section>
+        <p class="contact-line">¿Falta un club o hay un error? <a href="mailto:aves@emilioguernik.com">aves@emilioguernik.com</a></p>
       </aside>
     </div>
   </main>
@@ -114,10 +106,17 @@
     <p class="viewer-links"><a class="post" target="_blank" rel="noopener">Ver publicación en Instagram</a><button type="button" class="close">Cerrar</button></p>
   </dialog>
 
+  <dialog id="detail">
+    <button type="button" class="close-x" aria-label="Cerrar">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="detail-slot"></div>
+  </dialog>
+
   <template id="day">
     <section class="page">
       <header class="page-head"><h2></h2><p class="hand rel"></p><p class="n"></p></header>
-      <ul class="rows"></ul>
+      <ul class="items"></ul>
     </section>
   </template>
 
@@ -126,21 +125,46 @@
       <div class="when">
         <p class="time"></p>
       </div>
-      <div class="info">
-        <h3 class="title"></h3>
-        <p class="where"></p>
-        <p class="note"></p>
-        <p class="also"></p>
-        <p class="links">
-          <a class="account" target="_blank" rel="noopener"></a>
-          <a class="maps" target="_blank" rel="noopener">Cómo llegar</a>
-          <a class="ics" download="salida.ics">Agendar</a>
-          <a class="post" target="_blank" rel="noopener">Ver publicación en Instagram</a>
-        </p>
-        <details class="caption"><summary>Ver texto de la publicación</summary><p></p></details>
-      </div>
       <button type="button" class="flyer"><img alt="" loading="lazy" decoding="async"></button>
     </li>
+  </template>
+
+  <template id="card">
+    <li class="card">
+      <button type="button" class="card-open">
+        <span class="card-img"><img alt="" loading="lazy" decoding="async"></span>
+        <span class="card-body">
+          <span class="card-top"><span class="time"></span><span class="account"></span></span>
+          <span class="title"></span>
+          <span class="where"></span>
+        </span>
+      </button>
+    </li>
+  </template>
+
+  <template id="info">
+    <div class="info">
+      <h3 class="title"></h3>
+      <p class="where"></p>
+      <p class="note"></p>
+      <p class="also"></p>
+      <p class="links">
+        <a class="account" target="_blank" rel="noopener"></a>
+        <a class="maps" target="_blank" rel="noopener">Cómo llegar</a>
+        <a class="ics" download="salida.ics">Agendar</a>
+        <a class="post" target="_blank" rel="noopener">Ver publicación en Instagram</a>
+      </p>
+      <details class="caption"><summary>Ver texto de la publicación</summary><p></p></details>
+    </div>
+  </template>
+
+  <template id="detail-body">
+    <div class="detail">
+      <img class="detail-img" alt="">
+      <div class="detail-text">
+        <p class="detail-when"></p>
+      </div>
+    </div>
   </template>
 
   <script src="app.js"></script>
