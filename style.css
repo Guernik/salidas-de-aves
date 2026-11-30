@@ -115,7 +115,7 @@ input[type="search"], select {
 }
 .tab[aria-pressed="true"] { border-bottom-color: var(--sage); color: var(--ink); font-weight: 700; }
 
-.status { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 40px; margin-top: 14px; font-size: 0.95rem; color: var(--ink-3); }
+.status { display: flex; align-items: center; gap: 14px; min-height: 40px; margin-top: 14px; font-size: 0.95rem; color: var(--ink-3); }
 .layout-toggle { display: flex; gap: 2px; padding: 3px; border-radius: 8px; background: #EDE6D4; }
 .layout-toggle button { width: 40px; height: 38px; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 6px; background: transparent; color: var(--ink-3); cursor: pointer; }
 .layout-toggle button:hover { color: var(--ink); }
