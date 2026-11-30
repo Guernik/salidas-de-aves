@@ -54,7 +54,10 @@ p { margin: 0; }
   border-radius: 8px;
   background: var(--sage);
   color: #FFFFFF;
+  border: 0;
+  font: inherit;
   font-weight: 700;
+  cursor: pointer;
   text-decoration: none;
 }
 .btn:hover { background: var(--sage-dark); color: #FFFFFF; }
@@ -184,7 +187,7 @@ input[type="search"], select {
 .flyer img { display: block; width: 104px; height: 130px; object-fit: contain; background: #F3EDE2; }
 
 .empty { padding: 32px 22px; font-size: 1.3rem; color: var(--ink-3); }
-.section-title { margin: 8px 0 14px; font-size: clamp(1.5rem, 4vw, 2rem); font-weight: 500; color: var(--ink-3); }
+.see-past { margin: 0 22px; }
 
 /* Sidebar panels */
 .panel { background: var(--sheet); border: 1px solid var(--rule-2); border-radius: 10px; padding: 18px; }
