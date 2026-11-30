@@ -65,12 +65,11 @@ p { margin: 0; }
 
 /* Header */
 .top { display: flex; gap: 24px; align-items: center; justify-content: space-between; padding-top: 48px; }
-.top:has(.top-aside) { align-items: flex-end; padding-top: 40px; }
 .intro { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
 h1 { margin: 0; font-size: clamp(2.6rem, 8vw, 4.75rem); line-height: 1; font-weight: 700; letter-spacing: -0.01em; }
 .lede { max-width: 34ch; font-family: var(--sans); font-weight: 500; font-size: clamp(1.15rem, 2.6vw, 1.45rem); line-height: 1.3; color: var(--ink-2); }
-.top-aside { flex: 0 0 auto; display: flex; align-items: flex-end; gap: 16px; }
-.top-aside .bird { width: 150px; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 8px; }
+.cta .hand { font-size: 1.1rem; color: var(--ink-3); }
 .hero { flex: 0 0 280px; }
 .hero img { width: 280px; }
 .hero figcaption { position: absolute; left: -40px; bottom: 30px; font-size: 1.1rem; line-height: 1.1; color: var(--ink-3); transform: rotate(-4deg); }
@@ -288,9 +287,6 @@ input[type="search"], select {
 @media (max-width: 640px) {
   .wrap { padding: 0 16px; }
   .top { padding-top: 28px; gap: 12px; align-items: flex-start; }
-  .top:has(.top-aside) { flex-wrap: wrap; }
-  .top-aside { width: 100%; justify-content: space-between; }
-  .top-aside .bird { width: 90px; }
   .search { flex-basis: 100%; }
   .field { flex: 1 1 140px; }
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
