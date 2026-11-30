@@ -39,11 +39,11 @@ function weekend() {
 }
 
 const isUpcoming = (o) => o.expires_on >= today;
-const inView = (o) => (state.view === 'upcoming') === isUpcoming(o);
-// The dates that matter in the current view
-const viewDates = (o) => (state.view === 'upcoming' ? o.dates.filter((d) => d >= today) : o.dates);
+const inView = (o, view = state.view) => (view === 'upcoming') === isUpcoming(o);
+// The dates that matter in a view
+const viewDates = (o, view = state.view) => (view === 'upcoming' ? o.dates.filter((d) => d >= today) : o.dates);
 
-function matchesFilters(o) {
+function matchesFilters(o, view = state.view) {
   const q = $('#q').value.trim().toLocaleLowerCase('es');
   const club = $('#club').value;
   if (club && o.username !== club) return false;
@@ -51,9 +51,9 @@ function matchesFilters(o) {
     const text = [o.title, o.location, o.details, o.username, o.full_name].filter(Boolean).join(' ').toLocaleLowerCase('es');
     if (!text.includes(q)) return false;
   }
-  const when = state.view === 'upcoming' ? $('#when').value : '';
+  const when = view === 'upcoming' ? $('#when').value : '';
   if (when) {
-    const dates = viewDates(o);
+    const dates = viewDates(o, view);
     if (when === 'weekend') {
       const [sat, sun] = weekend();
       return dates.some((d) => d >= sat && d <= sun);
@@ -64,27 +64,27 @@ function matchesFilters(o) {
 }
 
 // The date an outing is listed under, or null when it has none
-function listedDate(o) {
+function listedDate(o, view) {
   if (state.day) return state.day;
-  const dates = viewDates(o);
-  return (state.view === 'upcoming' ? dates[0] : dates.at(-1)) ?? null;
+  const dates = viewDates(o, view);
+  return (view === 'upcoming' ? dates[0] : dates.at(-1)) ?? null;
 }
 
-function groups(list) {
+function groups(list, view) {
   const byDay = new Map();
   for (const o of list) {
-    const d = listedDate(o);
+    const d = listedDate(o, view);
     byDay.set(d, [...(byDay.get(d) ?? []), o]);
   }
   const days = [...byDay.keys()].filter(Boolean).sort();
-  if (state.view === 'past') days.reverse();
+  if (view === 'past') days.reverse();
   if (byDay.has(null)) days.push(null);
   const byTime = (a, b) => (a.start_time ?? '99').localeCompare(b.start_time ?? '99');
   return days.map((d) => [d, byDay.get(d).sort(byTime)]);
 }
 
-function relative(iso) {
-  if (state.view !== 'upcoming' || !iso) return '';
+function relative(iso, view) {
+  if (view !== 'upcoming' || !iso) return '';
   if (iso === today) return 'hoy';
   if (iso === addDays(today, 1)) return 'mañana';
   const [sat, sun] = weekend();
@@ -124,7 +124,7 @@ function ics(o, dates) {
   return lines.map(fold).join('\r\n');
 }
 
-function row(o, listed) {
+function row(o, listed, view) {
   const node = $('#row').content.firstElementChild.cloneNode(true);
   const fill = (sel, text) => (text ? ($(sel, node).textContent = text) : $(sel, node).remove());
 
@@ -138,7 +138,7 @@ function row(o, listed) {
   $('.title', node).textContent = o.title || 'Salida de observación de aves';
   fill('.where', o.location);
   fill('.note', o.details);
-  const others = o.dates.filter((d) => d !== listed && (state.view === 'past' || d >= today));
+  const others = o.dates.filter((d) => d !== listed && (view === 'past' || d >= today));
   fill('.also', others.length ? `También ${others.map(shortDay).join(', ')}` : '');
 
   const account = $('.account', node);
@@ -147,7 +147,7 @@ function row(o, listed) {
   if (o.full_name) account.title = o.full_name;
   if (o.location) $('.maps', node).href = mapsUrl(o.location);
   else $('.maps', node).remove();
-  const dates = viewDates(o);
+  const dates = viewDates(o, view);
   if (dates.length) {
     const link = $('.ics', node);
     link.href = `data:text/calendar;charset=utf-8,${encodeURIComponent(ics(o, dates))}`;
@@ -180,24 +180,37 @@ function openViewer(o) {
   dialog.showModal();
 }
 
-function renderList(shown, poolSize) {
-  const list = $('#list');
-  list.replaceChildren();
-  for (const [d, items] of groups(shown)) {
+function dayPages(shown, view) {
+  return groups(shown, view).map(([d, items]) => {
     const page = $('#day').content.firstElementChild.cloneNode(true);
-    $('h2', page).textContent = d ? longDay(d) : state.view === 'upcoming' ? 'Fecha a confirmar' : 'Sin fecha';
-    const rel = relative(d);
+    $('h2', page).textContent = d ? longDay(d) : view === 'upcoming' ? 'Fecha a confirmar' : 'Sin fecha';
+    const rel = relative(d, view);
     if (rel) $('.rel', page).textContent = rel;
     else $('.rel', page).remove();
     $('.n', page).textContent = `${items.length} ${items.length === 1 ? 'salida' : 'salidas'}`;
-    $('.rows', page).append(...items.map((o) => row(o, d)));
-    list.append(page);
-  }
+    $('.rows', page).append(...items.map((o) => row(o, d, view)));
+    return page;
+  });
+}
+
+function renderList(shown, poolSize) {
+  const list = $('#list');
+  list.replaceChildren(...dayPages(shown, state.view));
   if (!shown.length) {
     const p = document.createElement('p');
     p.className = 'empty hand';
     p.textContent = poolSize ? 'ninguna salida coincide con los filtros' : 'todavía no hay salidas para mostrar';
     list.append(p);
+  }
+  // With nothing upcoming, fall back to the past outings
+  if (state.view === 'upcoming' && !poolSize) {
+    const past = state.outings.filter((o) => inView(o, 'past') && matchesFilters(o, 'past'));
+    if (past.length) {
+      const h = document.createElement('h2');
+      h.className = 'section-title';
+      h.textContent = 'Salidas pasadas';
+      list.append(h, ...dayPages(past, 'past'));
+    }
   }
 }
 
