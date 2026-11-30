@@ -39,11 +39,11 @@ function weekend() {
 }
 
 const isUpcoming = (o) => o.expires_on >= today;
-const inView = (o, view = state.view) => (view === 'upcoming') === isUpcoming(o);
+const inView = (o, view) => (view === 'upcoming') === isUpcoming(o);
 // The dates that matter in a view
-const viewDates = (o, view = state.view) => (view === 'upcoming' ? o.dates.filter((d) => d >= today) : o.dates);
+const viewDates = (o, view) => (view === 'upcoming' ? o.dates.filter((d) => d >= today) : o.dates);
 
-function matchesFilters(o, view = state.view) {
+function matchesFilters(o, view) {
   const q = $('#q').value.trim().toLocaleLowerCase('es');
   const club = $('#club').value;
   if (club && o.username !== club) return false;
@@ -202,15 +202,14 @@ function renderList(shown, poolSize) {
     p.textContent = poolSize ? 'ninguna salida coincide con los filtros' : 'todavía no hay salidas para mostrar';
     list.append(p);
   }
-  // With nothing upcoming, fall back to the past outings
-  if (state.view === 'upcoming' && !poolSize) {
-    const past = state.outings.filter((o) => inView(o, 'past') && matchesFilters(o, 'past'));
-    if (past.length) {
-      const h = document.createElement('h2');
-      h.className = 'section-title';
-      h.textContent = 'Salidas pasadas';
-      list.append(h, ...dayPages(past, 'past'));
-    }
+  // With nothing upcoming, offer the past outings
+  if (state.view === 'upcoming' && !poolSize && state.outings.some((o) => inView(o, 'past'))) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'btn see-past';
+    b.textContent = 'Ver salidas anteriores';
+    b.addEventListener('click', () => setView('past'));
+    list.append(b);
   }
 }
 
@@ -236,7 +235,7 @@ function renderCount(shown, poolSize) {
 
 function renderCalendar(filtered) {
   const perDay = new Map();
-  for (const o of filtered) for (const d of viewDates(o)) perDay.set(d, (perDay.get(d) ?? 0) + 1);
+  for (const o of filtered) for (const d of viewDates(o, state.view)) perDay.set(d, (perDay.get(d) ?? 0) + 1);
 
   const first = `${state.month}-01`;
   const d0 = noon(first);
@@ -271,8 +270,8 @@ function renderCalendar(filtered) {
 }
 
 function render() {
-  const pool = state.outings.filter(inView);
-  const filtered = pool.filter(matchesFilters);
+  const pool = state.outings.filter((o) => inView(o, state.view));
+  const filtered = pool.filter((o) => matchesFilters(o, state.view));
   const shown = state.day ? filtered.filter((o) => o.dates.includes(state.day)) : filtered;
   renderList(shown, pool.length);
   renderCount(shown, pool.length);
@@ -284,7 +283,7 @@ function setView(view) {
   state.view = view;
   state.day = null;
   // Past view opens on the month of the latest past outing
-  const latest = view === 'past' ? state.outings.filter(inView).flatMap((o) => o.dates).sort().at(-1) : null;
+  const latest = view === 'past' ? state.outings.filter((o) => inView(o, view)).flatMap((o) => o.dates).sort().at(-1) : null;
   state.month = (latest ?? today).slice(0, 7);
   document.querySelectorAll('.tab').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === view)));
   render();
