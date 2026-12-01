@@ -23,8 +23,19 @@ function longDay(iso) {
   return cap(`${fmtWeekday.format(d)} ${d.getUTCDate()} de ${fmtMonth.format(d)}${year}`);
 }
 
+// Remembered grid/list choice; storage can be unavailable (private mode, blocked)
+const LAYOUT_KEY = 'layout';
+function savedLayout() {
+  try {
+    return localStorage.getItem(LAYOUT_KEY) === 'list' ? 'list' : 'grid';
+  } catch {
+    return 'grid';
+  }
+}
+
 const state = {
   view: 'upcoming',
+  layout: savedLayout(),
   outings: [],
   day: null, // YYYY-MM-DD picked on the calendar
   month: today.slice(0, 7), // YYYY-MM shown on the calendar
@@ -124,16 +135,10 @@ function ics(o, dates) {
   return lines.map(fold).join('\r\n');
 }
 
-function row(o, listed, view) {
-  const node = $('#row').content.firstElementChild.cloneNode(true);
+// The full details of an outing: same block in list rows and in the detail dialog
+function info(o, listed, view) {
+  const node = $('#info').content.firstElementChild.cloneNode(true);
   const fill = (sel, text) => (text ? ($(sel, node).textContent = text) : $(sel, node).remove());
-
-  const time = $('.time', node);
-  if (o.start_time) time.textContent = o.start_time;
-  else {
-    time.textContent = 'sin hora';
-    time.classList.add('unknown');
-  }
 
   $('.title', node).textContent = o.title || 'Salida de observación de aves';
   fill('.where', o.location);
@@ -159,8 +164,22 @@ function row(o, listed, view) {
   $('.post', node).href = o.post_url;
   if (o.caption) $('.caption p', node).textContent = o.caption;
   else $('.caption', node).remove();
+  return node;
+}
 
+function setTime(el, o) {
+  if (o.start_time) el.textContent = o.start_time;
+  else {
+    el.textContent = 'sin hora';
+    el.classList.add('unknown');
+  }
+}
+
+function row(o, listed, view) {
+  const node = $('#row').content.firstElementChild.cloneNode(true);
+  setTime($('.time', node), o);
   const flyer = $('.flyer', node);
+  node.insertBefore(info(o, listed, view), flyer);
   if (o.image) {
     $('img', flyer).src = `data/${o.image}`;
     flyer.setAttribute('aria-label', `Ver el flyer de @${o.username} en grande`);
@@ -170,6 +189,39 @@ function row(o, listed, view) {
     flyer.remove();
   }
   return node;
+}
+
+function card(o, listed, view) {
+  const node = $('#card').content.firstElementChild.cloneNode(true);
+  setTime($('.time', node), o);
+  $('.account', node).textContent = `@${o.username}`;
+  $('.title', node).textContent = o.title || 'Salida de observación de aves';
+  if (o.location) $('.where', node).textContent = o.location;
+  else $('.where', node).remove();
+  const img = $('.card-img img', node);
+  if (o.image) img.src = `data/${o.image}`;
+  else img.remove();
+  $('.card-open', node).addEventListener('click', () => openDetail(o, listed, view));
+  return node;
+}
+
+function openDetail(o, listed, view) {
+  const dialog = $('#detail');
+  const body = $('#detail-body').content.firstElementChild.cloneNode(true);
+  const img = $('.detail-img', body);
+  if (o.image) {
+    img.src = `data/${o.image}`;
+    img.alt = `Flyer de @${o.username}`;
+  } else {
+    img.remove();
+  }
+  const day = listed ? longDay(listed) : view === 'upcoming' ? 'Fecha a confirmar' : 'Sin fecha';
+  $('.detail-when', body).textContent = o.start_time ? `${day} · ${o.start_time} h` : day;
+  $('.detail-text', body).append(info(o, listed, view));
+  $('.detail-slot', dialog).replaceChildren(body);
+  dialog.setAttribute('aria-label', o.title || 'Salida de observación de aves');
+  dialog.showModal();
+  dialog.scrollTop = 0;
 }
 
 function openViewer(o) {
@@ -188,7 +240,9 @@ function dayPages(shown, view) {
     if (rel) $('.rel', page).textContent = rel;
     else $('.rel', page).remove();
     $('.n', page).textContent = `${items.length} ${items.length === 1 ? 'salida' : 'salidas'}`;
-    $('.rows', page).append(...items.map((o) => row(o, d, view)));
+    const make = state.layout === 'grid' ? card : row;
+    $('.items', page).classList.add(state.layout === 'grid' ? 'cards' : 'rows');
+    $('.items', page).append(...items.map((o) => make(o, d, view)));
     return page;
   });
 }
@@ -196,6 +250,7 @@ function dayPages(shown, view) {
 function renderList(shown, poolSize) {
   const list = $('#list');
   list.replaceChildren(...dayPages(shown, state.view));
+  list.classList.toggle('grid', state.layout === 'grid');
   if (!shown.length) {
     const p = document.createElement('p');
     p.className = 'empty hand';
@@ -289,6 +344,15 @@ function setView(view) {
   render();
 }
 
+function setLayout(layout) {
+  state.layout = layout;
+  try {
+    localStorage.setItem(LAYOUT_KEY, layout);
+  } catch {}
+  document.querySelectorAll('[data-layout]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.layout === layout)));
+  render();
+}
+
 function shiftMonth(n) {
   const [y, m] = state.month.split('-').map(Number);
   state.month = new Date(Date.UTC(y, m - 1 + n, 1)).toISOString().slice(0, 7);
@@ -300,9 +364,14 @@ async function main() {
   const webcal = new URL('data/salidas.ics', location.href).href.replace(/^https?:/, 'webcal:');
   document.querySelectorAll('.subscribe').forEach((a) => (a.href = webcal));
 
-  const dialog = $('#viewer');
-  $('.close', dialog).addEventListener('click', () => dialog.close());
-  dialog.addEventListener('click', (e) => e.target === dialog && dialog.close());
+  for (const dialog of [$('#viewer'), $('#detail')]) {
+    $('.close, .close-x', dialog).addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (e) => e.target === dialog && dialog.close());
+  }
+  document.querySelectorAll('[data-layout]').forEach((b) => {
+    b.setAttribute('aria-pressed', String(b.dataset.layout === state.layout));
+    b.addEventListener('click', () => setLayout(b.dataset.layout));
+  });
 
   try {
     const res = await fetch('data/outings.json', { cache: 'no-cache' });
