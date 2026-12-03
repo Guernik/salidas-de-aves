@@ -88,6 +88,18 @@
           <p class="hand legend">los días en verde tienen salidas: tocá uno para verlas</p>
         </section>
 
+        <section class="panel notify" aria-labelledby="notify-title">
+          <h2 id="notify-title">Avisos por email</h2>
+          <p>Recibí un email cuando aparece una salida nueva.</p>
+          <form class="notify-form" action="https://buttondown.com/api/emails/embed-subscribe/salidas-de-aves" method="post" target="_blank">
+            <label class="sr-only" for="notify-email">Tu email</label>
+            <input id="notify-email" type="email" name="email" placeholder="tu@email.com" autocomplete="email" required>
+            <input type="hidden" name="embed" value="1">
+            <button type="submit" class="btn">Suscribirme</button>
+          </form>
+          <p class="hand legend">te llega un email para confirmar; podés darte de baja cuando quieras</p>
+        </section>
+
         <p class="contact-line">¿Falta un club o hay un error? <a href="mailto:aves@emilioguernik.com">aves@emilioguernik.com</a></p>
       </aside>
     </div>
