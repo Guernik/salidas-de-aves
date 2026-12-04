@@ -48,6 +48,7 @@ There is no build step and no server: the page is plain HTML, CSS and JavaScript
 | `data/salidas.ics` | ig_monitor | iCalendar feed, one event per outing date |
 | `data/images/` | ig_monitor | the first image of each outing's post |
 | `.github/workflows/pages.yml` | edited here | deploys to Pages on every push to `main` |
+| `.github/workflows/notify.yml`, `scripts/notify.mjs` | edited here | emails subscribers about new outings |
 
 Don't edit `data/` by hand: ig_monitor regenerates it from its database on every run and would overwrite the change.
 
@@ -96,6 +97,27 @@ flowchart TD
 - **Suscribirse al calendario:** a `webcal://` link to `data/salidas.ics`, so phones and calendar apps subscribe instead of downloading once.
 
 Dates are always computed in `America/Argentina/Buenos_Aires`, whatever the visitor's timezone.
+
+## Email alerts
+
+Visitors subscribe with the "Avisos por email" form in the sidebar. The subscriber list lives in [Buttondown](https://buttondown.com) (username `salidas-de-aves`), which handles the confirmation email, unsubscribe links and sending.
+
+```mermaid
+sequenceDiagram
+    participant N as ig_monitor
+    participant G as this repo (main)
+    participant A as notify.yml
+    participant B as Buttondown
+    N->>G: push data/outings.json
+    G->>A: push (only when outings.json changed)
+    A->>A: scripts/notify.mjs: keys not in the previous commit,<br>still upcoming
+    A->>B: POST /v1/emails (one email listing them all)
+    B-->>B: send to confirmed subscribers
+```
+
+- An outing counts as new when its `key` wasn't in `data/outings.json` at the push's previous commit, and it isn't already past. Several new outings in one push go out as one email.
+- Setup: create the Buttondown newsletter with username `salidas-de-aves` (or change the form's `action` in `index.html`), then add its API key as the `BUTTONDOWN_API_KEY` Actions secret. Without the secret the workflow only prints the email.
+- Try it without sending: run the workflow by hand (Actions → Email new outings → Run workflow) with a base commit and "Only print the email" checked, or locally: `DRY_RUN=1 node scripts/notify.mjs <commit>`.
 
 ## Working on the page
 
