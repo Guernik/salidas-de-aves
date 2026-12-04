@@ -62,6 +62,20 @@ DESCRIPTION:Gratuita y abierta\; inscripción a través del link de la bio\
 URL:https://www.instagram.com/p/DgYX8yylkx0/
 END:VEVENT
 BEGIN:VEVENT
+UID:coalaplata-2026-12-07-2026-12-07@salidas-de-aves
+DTSTAMP:20261204T003937Z
+DTSTART:20261207T100000Z
+DTEND:20261207T130000Z
+SUMMARY:Observación de Aves (@coalaplata)
+LOCATION:Laguna de los Patos\, La Plata (punto de encuentro: calle 7 y 32\,
+  frente a la escuela)
+DESCRIPTION:Encuentro en 7 y 32 a las 7 h\; llegada a la laguna aprox. 7:10
+  h\; evento gratuito\; traer libreta\, agua\, ropa cómoda\, gorra\, repel
+ ente y equipo de mate\; finaliza 11 h.\nPublicación: https://www.instagra
+ m.com/p/Dggb_R3tq_K/
+URL:https://www.instagram.com/p/Dggb_R3tq_K/
+END:VEVENT
+BEGIN:VEVENT
 UID:coaloberia-2026-11-28-2026-11-28@salidas-de-aves
 DTSTAMP:20261124T221752Z
 DTSTART:20261128T113000Z
