@@ -36,6 +36,19 @@ DESCRIPTION:Actividad abierta y gratuita\, sin inscripción obligatoria\; a
 URL:https://www.instagram.com/p/DgLMu2rv5Ot/
 END:VEVENT
 BEGIN:VEVENT
+UID:coa-hurlingham-2026-12-12-2026-12-12@salidas-de-aves
+DTSTAMP:20261204T211420Z
+DTSTART:20261212T110000Z
+DTEND:20261212T140000Z
+SUMMARY:Salida en la RECUCN - Avistaje en la Reserva Ecológica (@coa.hurli
+ ngham)
+LOCATION:Puente de la Reserva Ecológica\, Ciudad Universitaria
+DESCRIPTION:Gratuita\, sin inscripción\, para todas las edades. Traer agua
+ \, sombrero\, ropa cómoda\, calzado cerrado y binoculares si tenés.\nPub
+ licación: https://www.instagram.com/p/DgipSn6PtJo/
+URL:https://www.instagram.com/p/DgipSn6PtJo/
+END:VEVENT
+BEGIN:VEVENT
 UID:coabichofeo-2026-11-28-2026-11-28@salidas-de-aves
 DTSTAMP:20261126T015804Z
 DTSTART:20261128T120000Z
