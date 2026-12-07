@@ -125,4 +125,17 @@ DESCRIPTION:Sin celulares ni cámaras\, solo binoculares (si tenés)\, libr
  om/p/DgYmL7Fsqek/
 URL:https://www.instagram.com/p/DgYmL7Fsqek/
 END:VEVENT
+BEGIN:VEVENT
+UID:coapalermo-2026-12-12-2026-12-12@salidas-de-aves
+DTSTAMP:20261207T000918Z
+DTSTART:20261212T120000Z
+DTEND:20261212T150000Z
+SUMMARY:Salida de fin de año: Observación de aves + picnic (@coapalermo)
+LOCATION:Estación Saludable del Lago de Regatas (Av. Figueroa Alcorta y La
+  Pampa)
+DESCRIPTION:Meet at the Estación Saludable del Lago de Regatas at 9h\; wal
+ k around the lake followed by a shared picnic. Open to all.\nPublicación:
+  https://www.instagram.com/p/DgoG5vgMyTQ/
+URL:https://www.instagram.com/p/DgoG5vgMyTQ/
+END:VEVENT
 END:VCALENDAR
