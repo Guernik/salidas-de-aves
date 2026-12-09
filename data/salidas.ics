@@ -21,6 +21,20 @@ DESCRIPTION:Jornada de 12 a 19 hs\; avistaje de aves a las 16 hs junto al C
 URL:https://www.instagram.com/p/DgIS50NJT5k/
 END:VEVENT
 BEGIN:VEVENT
+UID:avesargentinas-2026-12-13-2026-12-13@salidas-de-aves
+DTSTAMP:20261209T180006Z
+DTSTART:20261213T120000Z
+DTEND:20261213T150000Z
+SUMMARY:Salida de "escucha": Vení a escuchar aves (@avesargentinas)
+LOCATION:Reserva Ecológica Costanera Sur (CABA)
+DESCRIPTION:Free and open\; register beforehand by commenting ESCUCHAR to g
+ et the form (deadline stated as jueves 10 de noviembre or until spots fill
+ \, likely a typo for diciembre)\; info sent by email after registering\; c
+ ancelled if it rains.\nPublicación: https://www.instagram.com/p/DgvLCmZh5
+ pQ/
+URL:https://www.instagram.com/p/DgvLCmZh5pQ/
+END:VEVENT
+BEGIN:VEVENT
 UID:coa-hurlingham-2026-11-28-2026-11-28@salidas-de-aves
 DTSTAMP:20261125T184215Z
 DTSTART:20261128T103000Z
@@ -150,5 +164,17 @@ DESCRIPTION:Meet at the Estación Saludable del Lago de Regatas at 9h\; wal
  k around the lake followed by a shared picnic. Open to all.\nPublicación:
   https://www.instagram.com/p/DgoG5vgMyTQ/
 URL:https://www.instagram.com/p/DgoG5vgMyTQ/
+END:VEVENT
+BEGIN:VEVENT
+UID:reservadelpilar-2026-12-13-2026-12-13@salidas-de-aves
+DTSTAMP:20261209T114655Z
+DTSTART:20261213T120000Z
+DTEND:20261213T150000Z
+SUMMARY:Salida de observación de aves (@reservadelpilar)
+LOCATION:Reserva Natural Municipal del Pilar
+DESCRIPTION:Gratuita\, sin inscripción previa\, todas las edades. Traer ca
+ lzado cerrado\, repelente\, agua\, binoculares si tenés. Se suspende por 
+ lluvia.\nPublicación: https://www.instagram.com/p/DgugVFCgxBZ/
+URL:https://www.instagram.com/p/DgugVFCgxBZ/
 END:VEVENT
 END:VCALENDAR
