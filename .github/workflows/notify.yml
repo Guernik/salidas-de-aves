@@ -1,0 +1,40 @@
+name: Email new outings
+# Emails Buttondown subscribers when ig_monitor pushes outings that weren't there before.
+# See scripts/notify.mjs and the "Email alerts" section of the README.
+
+on:
+  push:
+    branches: [main]
+    paths: [data/outings.json]
+  workflow_dispatch:
+    inputs:
+      base:
+        description: Commit to compare data/outings.json with
+        required: true
+      dry_run:
+        description: Only print the email
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: notify
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/notify.mjs "$BASE"
+        env:
+          BASE: ${{ inputs.base || github.event.before }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
