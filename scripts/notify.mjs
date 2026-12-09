@@ -86,7 +86,12 @@ if (!key || process.env.DRY_RUN === '1') {
 
 const res = await fetch('https://api.buttondown.com/v1/emails', {
   method: 'POST',
-  headers: { Authorization: `Token ${key}`, 'Content-Type': 'application/json' },
+  headers: {
+    Authorization: `Token ${key}`,
+    'Content-Type': 'application/json',
+    // Buttondown requires this to create an email that sends right away
+    'X-Buttondown-Live-Dangerously': 'true',
+  },
   body: JSON.stringify({ subject, body, status: 'about_to_send' }),
 });
 const text = await res.text();
