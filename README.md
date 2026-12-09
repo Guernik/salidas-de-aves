@@ -100,7 +100,7 @@ Dates are always computed in `America/Argentina/Buenos_Aires`, whatever the visi
 
 ## Email alerts
 
-Visitors subscribe with the "Avisos por email" form in the sidebar. The subscriber list lives in [Buttondown](https://buttondown.com) (username `salidas-de-aves`), which handles the confirmation email, unsubscribe links and sending.
+Visitors subscribe with the "Avisos por email" form in the sidebar. The subscriber list lives in [Buttondown](https://buttondown.com) (username `salidasdeaves`), which handles the confirmation email, unsubscribe links and sending.
 
 ```mermaid
 sequenceDiagram
@@ -116,7 +116,7 @@ sequenceDiagram
 ```
 
 - An outing counts as new when its `key` wasn't in `data/outings.json` at the push's previous commit, and it isn't already past. Several new outings in one push go out as one email.
-- Setup: create the Buttondown newsletter with username `salidas-de-aves` (or change the form's `action` in `index.html`), then add its API key as the `BUTTONDOWN_API_KEY` Actions secret. Without the secret the workflow only prints the email.
+- Setup: create the Buttondown newsletter with username `salidasdeaves` (or change the form's `action` in `index.html`), then add its API key as the `BUTTONDOWN_API_KEY` Actions secret. Without the secret the workflow only prints the email.
 - Try it without sending: run the workflow by hand (Actions → Email new outings → Run workflow) with a base commit and "Only print the email" checked, or locally: `DRY_RUN=1 node scripts/notify.mjs <commit>`.
 
 ## Working on the page
