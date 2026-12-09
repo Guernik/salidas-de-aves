@@ -75,6 +75,19 @@ DESCRIPTION:Gratuita y abierta\; inscripción a través del link de la bio\
 URL:https://www.instagram.com/p/DgYX8yylkx0/
 END:VEVENT
 BEGIN:VEVENT
+UID:coagolondrinas-2026-12-12-2026-12-12@salidas-de-aves
+DTSTAMP:20261208T233323Z
+DTSTART:20261212T110000Z
+DTEND:20261212T140000Z
+SUMMARY:En búsqueda de las 100 aves porteñas (@coagolondrinas)
+LOCATION:RECS\, entrada acceso Brasil (Costanera Sur)\, Buenos Aires
+DESCRIPTION:Salida abierta\, sin inscripción ni cupos. Mañana en RECS (8h
+ s\, acceso Brasil)\; tarde en RECUCN (ingreso estimado 15hs). Sin experien
+ cia previa necesaria.\nPublicación: https://www.instagram.com/p/DgtMYilOW
+ Cu/
+URL:https://www.instagram.com/p/DgtMYilOWCu/
+END:VEVENT
+BEGIN:VEVENT
 UID:coalaplata-2026-12-07-2026-12-07@salidas-de-aves
 DTSTAMP:20261204T003937Z
 DTSTART:20261207T100000Z
