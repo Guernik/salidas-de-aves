@@ -4,12 +4,12 @@
 //   node scripts/notify.mjs <base-commit>
 //
 // Env: BUTTONDOWN_API_KEY (without it, or with DRY_RUN=1, the email is only printed),
-//      SITE_URL (defaults to the GitHub Pages site).
+//      SITE_URL (defaults to https://salidasdeaves.com/).
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 
 const TZ = 'America/Argentina/Buenos_Aires';
-const SITE = (process.env.SITE_URL || 'https://guernik.github.io/salidas-de-aves/').replace(/\/?$/, '/');
+const SITE = (process.env.SITE_URL || 'https://salidasdeaves.com/').replace(/\/?$/, '/');
 const FILE = 'data/outings.json';
 
 const base = process.argv[2];

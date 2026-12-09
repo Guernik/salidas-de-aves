@@ -2,7 +2,7 @@
 
 Upcoming (and past) birdwatching outings announced by clubs and groups on Instagram, in one static page, with a calendar feed people can subscribe to.
 
-**Site:** https://guernik.github.io/salidas-de-aves/
+**Site:** https://salidasdeaves.com/
 
 The data is produced by [ig_monitor](https://github.com/Guernik/ig_monitor), a set of n8n workflows that fetch the clubs' posts, classify them with Claude and push the outings here. This repo only holds the page and the published data.
 
