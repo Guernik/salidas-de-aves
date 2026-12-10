@@ -404,7 +404,36 @@ function shiftMonth(n) {
   render();
 }
 
+// Feedback form: sent in the background so the visitor stays on the page. Without JS
+// it still posts to splitforms and lands on their thank-you page.
+function setupFeedback() {
+  const form = $('.feedback-form');
+  const status = $('.feedback-status', form);
+  const button = $('button', form);
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    button.disabled = true;
+    status.textContent = 'Enviando…';
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: new URLSearchParams(new FormData(form)),
+      });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok || !body.success) throw new Error(body.message || res.status);
+      form.reset();
+      status.textContent = '¡Gracias! Lo vamos a leer.';
+    } catch {
+      status.textContent = 'No se pudo enviar. Probá de nuevo en un rato o escribinos por email.';
+    } finally {
+      button.disabled = false;
+    }
+  });
+}
+
 async function main() {
+  setupFeedback();
   // webcal:// makes phones and calendar apps offer to subscribe instead of downloading
   const webcal = new URL('data/salidas.ics', location.href).href.replace(/^https?:/, 'webcal:');
   document.querySelectorAll('.subscribe').forEach((a) => (a.href = webcal));
