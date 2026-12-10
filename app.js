@@ -423,7 +423,7 @@ function setupFeedback() {
       const body = await res.json().catch(() => ({}));
       if (!res.ok || !body.success) throw new Error(body.message || res.status);
       form.reset();
-      status.textContent = '¡Gracias! Lo vamos a leer.';
+      status.textContent = '¡Gracias! ¡Tu mensaje llegó volando!';
     } catch {
       status.textContent = 'No se pudo enviar. Probá de nuevo en un rato o escribinos por email.';
     } finally {
