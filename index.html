@@ -20,13 +20,6 @@
     <div class="intro">
       <h1>Salidas de aves</h1>
       <p class="lede">Próximas salidas de observación y fotografía de aves en Argentina.</p>
-      <p class="cta">
-        <a class="btn subscribe" href="data/salidas.ics">
-          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10H21M8 3V7M16 3V7"/></svg>
-          Suscribirse al calendario
-        </a>
-        <span class="hand">Google, Apple u Outlook</span>
-      </p>
       <p class="byline">Creado por Emilio Guernik · <a href="acerca.html">Acerca de este sitio</a></p>
     </div>
     <figure class="plate hero">
@@ -36,41 +29,44 @@
   </header>
 
   <main class="wrap">
-    <form class="toolbar" role="search" onsubmit="return false">
-      <label class="search">
-        <span class="sr-only">Buscar</span>
-        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-        <input id="q" type="search" placeholder="Buscar lugar, título o club" autocomplete="off">
-      </label>
-      <label class="field">
-        <span class="sr-only">Club</span>
-        <select id="club"><option value="">Todos los clubes</option></select>
-      </label>
-      <label class="field" id="when-field">
-        <span class="sr-only">Cuándo</span>
-        <select id="when">
-          <option value="">Cualquier fecha</option>
-          <option value="weekend">Este fin de semana</option>
-          <option value="7">Próximos 7 días</option>
-          <option value="30">Próximos 30 días</option>
-        </select>
-      </label>
+    <div class="filters">
       <div class="tabs" role="group" aria-label="Vista">
         <button type="button" class="tab" data-view="upcoming" aria-pressed="true">Próximas</button>
         <button type="button" class="tab" data-view="past" aria-pressed="false">Anteriores</button>
       </div>
-    </form>
-
-    <div class="status">
-      <div class="layout-toggle" role="group" aria-label="Mostrar como">
-        <button type="button" data-layout="grid" aria-pressed="true" aria-label="Grilla" title="Grilla">
-          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></svg>
-        </button>
-        <button type="button" data-layout="list" aria-pressed="false" aria-label="Lista" title="Lista">
-          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6H20M9 12H20M9 18H20"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg>
-        </button>
-      </div>
       <p id="count" aria-live="polite"></p>
+
+      <form class="toolbar" role="search" onsubmit="return false">
+        <label class="search">
+          <span class="sr-only">Buscar</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+          <input id="q" type="search" placeholder="Buscar lugar, título o club" autocomplete="off">
+        </label>
+        <label class="field">
+          <span class="sr-only">Club</span>
+          <select id="club"><option value="">Todos los clubes</option></select>
+          <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </label>
+        <label class="field" id="when-field">
+          <span class="sr-only">Cuándo</span>
+          <select id="when">
+            <option value="">Cualquier fecha</option>
+            <option value="weekend">Este fin de semana</option>
+            <option value="7">Próximos 7 días</option>
+            <option value="30">Próximos 30 días</option>
+          </select>
+          <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </label>
+        <span class="vr" aria-hidden="true"></span>
+        <div class="layout-toggle" role="group" aria-label="Mostrar como">
+          <button type="button" data-layout="grid" aria-pressed="true" aria-label="Grilla" title="Grilla">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></svg>
+          </button>
+          <button type="button" data-layout="list" aria-pressed="false" aria-label="Lista" title="Lista">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6H20M9 12H20M9 18H20"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg>
+          </button>
+        </div>
+      </form>
     </div>
 
     <div class="layout">
@@ -101,6 +97,16 @@
             <button type="submit" class="btn">Suscribirme</button>
           </form>
           <p class="hand legend">te llega un email para confirmar; podés darte de baja cuando quieras</p>
+        </section>
+
+        <section class="panel notify" aria-labelledby="ics-title">
+          <h2 id="ics-title">En tu calendario</h2>
+          <p>Todas las salidas en tu agenda. Se actualiza sola.</p>
+          <a class="btn outline subscribe" href="data/salidas.ics">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10H21M8 3V7M16 3V7"/></svg>
+            Suscribirse al calendario
+          </a>
+          <p class="hand legend">Google, Apple u Outlook</p>
         </section>
 
         <p class="contact-line">¿Falta un club o hay un error? <a href="mailto:aves@emilioguernik.com">aves@emilioguernik.com</a></p>
