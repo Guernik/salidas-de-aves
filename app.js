@@ -23,7 +23,11 @@ function longDay(iso) {
   return cap(`${fmtWeekday.format(d)} ${d.getUTCDate()} de ${fmtMonth.format(d)}${year}`);
 }
 
-// Remembered grid/list choice; storage can be unavailable (private mode, blocked)
+// "¿No es una salida?" reports go to ig-monitor, which tells the admin
+const REPORT_URL = 'https://ig-monitor.hackwhite.com/webhook/ig-monitor/report';
+const REPORTED_KEY = 'reported';
+
+// Remembered grid/list choice and reported outings; storage can be unavailable (private mode, blocked)
 const LAYOUT_KEY = 'layout';
 function savedLayout() {
   try {
@@ -31,6 +35,20 @@ function savedLayout() {
   } catch {
     return 'grid';
   }
+}
+
+function reportedKeys() {
+  try {
+    return new Set(JSON.parse(localStorage.getItem(REPORTED_KEY)) ?? []);
+  } catch {
+    return new Set();
+  }
+}
+
+function markReported(key) {
+  try {
+    localStorage.setItem(REPORTED_KEY, JSON.stringify([...reportedKeys().add(key)]));
+  } catch {}
 }
 
 const state = {
@@ -164,6 +182,21 @@ function info(o, listed, view) {
   $('.post', node).href = o.post_url;
   if (o.caption) $('.caption p', node).textContent = o.caption;
   else $('.caption', node).remove();
+
+  const report = $('.report', node);
+  const thanks = 'Gracias, lo vamos a revisar.';
+  if (reportedKeys().has(o.key)) report.textContent = thanks;
+  else {
+    $('button', report).addEventListener('click', () => {
+      // sendBeacon: a form-encoded POST that needs no CORS and survives closing the page
+      if (navigator.sendBeacon(REPORT_URL, new URLSearchParams({ key: o.key }))) {
+        markReported(o.key);
+        report.textContent = thanks;
+      } else {
+        report.textContent = 'No se pudo enviar. Probá de nuevo en un rato.';
+      }
+    });
+  }
   return node;
 }
 
