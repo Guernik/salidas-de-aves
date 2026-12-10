@@ -45,10 +45,16 @@ function reportedKeys() {
   }
 }
 
-function markReported(key) {
+function saveReported(keys) {
   try {
-    localStorage.setItem(REPORTED_KEY, JSON.stringify([...reportedKeys().add(key)]));
+    localStorage.setItem(REPORTED_KEY, JSON.stringify([...keys]));
   } catch {}
+}
+const markReported = (key) => saveReported(reportedKeys().add(key));
+function unmarkReported(key) {
+  const keys = reportedKeys();
+  keys.delete(key);
+  saveReported(keys);
 }
 
 const state = {
@@ -188,13 +194,19 @@ function info(o, listed, view) {
   if (reportedKeys().has(o.key)) report.textContent = thanks;
   else {
     $('button', report).addEventListener('click', () => {
-      // sendBeacon: a form-encoded POST that needs no CORS and survives closing the page
-      if (navigator.sendBeacon(REPORT_URL, new URLSearchParams({ key: o.key }))) {
-        markReported(o.key);
-        report.textContent = thanks;
-      } else {
-        report.textContent = 'No se pudo enviar. Probá de nuevo en un rato.';
-      }
+      markReported(o.key);
+      report.textContent = thanks;
+      // Form-encoded, so no CORS preflight. Not sendBeacon: it sends cookies, and n8n's
+      // CORS headers don't allow credentials, so browsers flag the response as a network error.
+      // keepalive: the report still goes out if the page is closed right after.
+      fetch(REPORT_URL, { method: 'POST', body: new URLSearchParams({ key: o.key }), credentials: 'omit', keepalive: true })
+        .then((res) => {
+          if (!res.ok) throw new Error(res.status);
+        })
+        .catch(() => {
+          unmarkReported(o.key);
+          report.textContent = 'No se pudo enviar. Probá de nuevo en un rato.';
+        });
     });
   }
   return node;
