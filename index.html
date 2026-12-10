@@ -109,7 +109,24 @@
           <p class="hand legend">Google, Apple u Outlook</p>
         </section>
 
-        <p class="contact-line">¿Falta un club o hay un error? <a href="mailto:aves@emilioguernik.com">aves@emilioguernik.com</a></p>
+        <section class="panel notify" aria-labelledby="feedback-title">
+          <h2 id="feedback-title">Contanos</h2>
+          <p>¿Falta un club, viste un error o tenés una idea? Escribinos.</p>
+          <form class="feedback-form" action="https://splitforms.com/api/submit" method="post">
+            <input type="hidden" name="access_key" value="103d5312e23f4249bb9bdec57ac35711">
+            <label class="sr-only" for="feedback-message">Mensaje</label>
+            <textarea id="feedback-message" name="message" rows="4" placeholder="Tu mensaje" required></textarea>
+            <label class="sr-only" for="feedback-name">Nombre</label>
+            <input id="feedback-name" type="text" name="name" placeholder="Tu nombre" autocomplete="name" required>
+            <label class="sr-only" for="feedback-email">Email</label>
+            <input id="feedback-email" type="email" name="email" placeholder="tu@email.com" autocomplete="email" required>
+            <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button type="submit" class="btn">Enviar</button>
+            <p class="hand legend feedback-status" aria-live="polite"></p>
+          </form>
+          <p class="contact-line">O por email: <a href="mailto:aves@emilioguernik.com">aves@emilioguernik.com</a></p>
+          <p class="attribution">Formulario de <a href="https://splitforms.com" target="_blank" rel="noopener">splitforms</a></p>
+        </section>
       </aside>
     </div>
   </main>
