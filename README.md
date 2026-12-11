@@ -46,6 +46,8 @@ There is no build step and no server: the page is plain HTML, CSS and JavaScript
 | `index.html`, `app.js`, `style.css` | edited here | the page |
 | `clubes.html`, `clubes.js` | edited here | the watched accounts by province, and the "missing club" form |
 | `forms.js` | edited here | sends the splitforms forms (feedback, missing club) in the background |
+| `scripts/share-pages.mjs` | edited here | generates `s/<outing>.html` at deploy time (not committed): link previews for shared outings |
+| `scripts/dates.mjs` | edited here | date wording for the scripts |
 | `data/outings.json` | ig_monitor | every outing ever found, upcoming and past |
 | `data/salidas.ics` | ig_monitor | iCalendar feed, one event per outing date |
 | `data/profiles.json` | ig_monitor | the watched accounts (`username`, `name`, `province`), from ig_monitor's `config/profiles.csv` |
@@ -97,6 +99,7 @@ flowchart TD
 - **Buscar:** free text over title, location, details and account.
 - **Provincia:** the accounts of one province (from `data/profiles.json`); also narrows the club list.
 - **Club:** one Instagram account.
+- **Compartir** (in each outing): the phone's share sheet, or WhatsApp's web link and "Copiar enlace" on computers. The link is `s/<outing>`, whose Open Graph tags show the flyer, title and date in WhatsApp's preview; it redirects to `?salida=<key>`, which opens that outing.
 - **Cuándo** (upcoming only): this weekend, next 7 days, next 30 days.
 - **Suscribirse al calendario:** a `webcal://` link to `data/salidas.ics`, so phones and calendar apps subscribe instead of downloading once.
 

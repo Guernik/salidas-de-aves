@@ -177,6 +177,8 @@ main { padding-top: 20px; padding-bottom: 40px; }
 .links { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 6px; }
 .links a { min-height: 32px; display: inline-flex; align-items: center; }
 .account { font-weight: 700; }
+.share { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.share .btn { min-height: 40px; padding: 0 14px; font-size: 0.95rem; }
 .report { margin-top: 4px; font-size: 0.9rem; color: var(--ink-3); }
 .report .link { min-height: 32px; color: var(--faint); }
 .report .link:hover { color: var(--ink-3); }
