@@ -22,17 +22,26 @@ URL:https://www.instagram.com/p/DgIS50NJT5k/
 END:VEVENT
 BEGIN:VEVENT
 UID:avesargentinas-2026-12-13-2026-12-13@salidas-de-aves
-DTSTAMP:20261209T180006Z
+DTSTAMP:20261210T215110Z
 DTSTART:20261213T120000Z
 DTEND:20261213T150000Z
-SUMMARY:Salida de "escucha": Vení a escuchar aves (@avesargentinas)
+SUMMARY:Salida de "escuchación": Vení a escuchar aves (@avesargentinas)
 LOCATION:Reserva Ecológica Costanera Sur (CABA)
-DESCRIPTION:Free and open\; register beforehand by commenting ESCUCHAR to g
- et the form (deadline stated as jueves 10 de noviembre or until spots fill
- \, likely a typo for diciembre)\; info sent by email after registering\; c
- ancelled if it rains.\nPublicación: https://www.instagram.com/p/DgvLCmZh5
- pQ/
-URL:https://www.instagram.com/p/DgvLCmZh5pQ/
+DESCRIPTION:Cupos completos\; se suspende por lluvia. Semana del Canto de l
+ as Aves\, actividad libre y gratuita.\nPublicación: https://www.instagram
+ .com/p/DgyKR7aByLw/
+URL:https://www.instagram.com/p/DgyKR7aByLw/
+END:VEVENT
+BEGIN:VEVENT
+UID:coa_pecho_colorado-2026-12-12-2026-12-12@salidas-de-aves
+DTSTAMP:20261210T220403Z
+DTSTART:20261212T210000Z
+DTEND:20261213T000000Z
+SUMMARY:Salida de observación de aves en Valle Verde (@coa_pecho_colorado)
+LOCATION:Valle Verde\, Luján (calle 634 y 607)
+DESCRIPTION:Traer equipo de mate y una manta\; no se requiere inscripción 
+ indicada.\nPublicación: https://www.instagram.com/p/DgyLdMYI7CX/
+URL:https://www.instagram.com/p/DgyLdMYI7CX/
 END:VEVENT
 BEGIN:VEVENT
 UID:coa-hurlingham-2026-11-28-2026-11-28@salidas-de-aves
