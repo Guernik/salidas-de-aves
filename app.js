@@ -1,4 +1,4 @@
-// Renders data/outings.json (written by the ig-monitor publish workflow). No build step.
+// Renders data/outings.json and data/profiles.json (written by the ig-monitor publish workflow). No build step.
 const TZ = 'America/Argentina/Buenos_Aires';
 const UTC_OFFSET_H = 3; // Argentina has no DST
 const DAY_MS = 86400000;
@@ -61,6 +61,8 @@ const state = {
   view: 'upcoming',
   layout: savedLayout(),
   outings: [],
+  profiles: [], // watched accounts: { username, name, province }
+  provinceOf: new Map(), // username -> province
   day: null, // YYYY-MM-DD picked on the calendar
   month: today.slice(0, 7), // YYYY-MM shown on the calendar
 };
@@ -80,6 +82,8 @@ const viewDates = (o, view) => (view === 'upcoming' ? o.dates.filter((d) => d >=
 
 function matchesFilters(o, view) {
   const q = $('#q').value.trim().toLocaleLowerCase('es');
+  const province = $('#province').value;
+  if (province && state.provinceOf.get(o.username) !== province) return false;
   const club = $('#club').value;
   if (club && o.username !== club) return false;
   if (q) {
@@ -404,42 +408,95 @@ function shiftMonth(n) {
   render();
 }
 
-// Feedback form: sent in the background so the visitor stays on the page. Without JS
-// it still posts to splitforms and lands on their thank-you page.
-function setupFeedback() {
-  const form = $('.feedback-form');
-  const status = $('.feedback-status', form);
-  const button = $('button', form);
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    button.disabled = true;
-    status.textContent = 'Enviando…';
-    try {
-      const res = await fetch(form.action, {
-        method: 'POST',
-        headers: { Accept: 'application/json' },
-        body: new URLSearchParams(new FormData(form)),
-      });
-      const body = await res.json().catch(() => ({}));
-      if (!res.ok || !body.success) throw new Error(body.message || res.status);
-      form.reset();
-      status.textContent = '¡Gracias! ¡Tu mensaje llegó volando!';
-    } catch {
-      status.textContent = 'No se pudo enviar. Probá de nuevo en un rato o escribinos por email.';
-    } finally {
-      button.disabled = false;
+const byName = (a, b) => a.localeCompare(b, 'es');
+
+// Provinces with watched accounts, alphabetically; accounts without one are left out
+function provinces() {
+  const names = new Set(state.profiles.map((p) => p.province).filter(Boolean));
+  return [...names].sort(byName);
+}
+
+// The club filter lists the accounts with outings, only those of the chosen province
+function fillClubs() {
+  const select = $('#club');
+  const province = $('#province').value;
+  const current = select.value;
+  const clubs = [...new Set(state.outings.map((o) => o.username))]
+    .filter((u) => !province || state.provinceOf.get(u) === province)
+    .sort(byName);
+  select.replaceChildren(new Option('Todos los clubes', ''), ...clubs.map((u) => new Option(`@${u}`, u)));
+  select.value = clubs.includes(current) ? current : '';
+}
+
+// Email alerts: the sidebar form opens a club picker grouped by province. The picker's
+// form posts to Buttondown with one tag per checked box (todos, provincia:<p>, club:<u>);
+// scripts/notify.mjs sends each outing only to the subscribers whose tags match it.
+function setupAlerts() {
+  const dialog = $('#alerts');
+  const form = $('.alerts-form', dialog);
+  const all = $('input[value="todos"]', form);
+  const box = $('.alerts-provinces', form);
+  const status = $('.alerts-status', form);
+
+  // Accounts without a province (e.g. national ones) go last, with no whole-group box
+  const byProvince = new Map(provinces().map((p) => [p, []]));
+  for (const p of state.profiles) {
+    const key = p.province || null;
+    byProvince.set(key, [...(byProvince.get(key) ?? []), p]);
+  }
+  for (const [province, clubs] of byProvince) {
+    const node = $('#alerts-province').content.firstElementChild.cloneNode(true);
+    const whole = $('legend input', node);
+    if (province) {
+      whole.value = `provincia:${province}`;
+      $('.province-name', node).textContent = province;
+      // A whole province covers its clubs, including any added later
+      whole.addEventListener('change', () => (node.disabled = whole.checked));
+    } else {
+      $('legend', node).textContent = 'Otras cuentas';
     }
+    $('.alerts-clubs', node).append(...clubs.sort((a, b) => byName(a.name, b.name)).map((p) => {
+      const li = document.createElement('li');
+      li.innerHTML = '<label class="check"><input type="checkbox" name="tag"> <span class="club"><span class="name"></span><span class="hint"></span></span></label>';
+      $('input', li).value = `club:${p.username}`;
+      $('.name', li).textContent = p.name;
+      $('.hint', li).textContent = `@${p.username}`;
+      return li;
+    }));
+    box.append(node);
+  }
+  all.addEventListener('change', () => (box.disabled = all.checked));
+
+  $('.notify-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const email = $('#notify-email').value.trim();
+    form.elements.email.value = email;
+    $('.alerts-email', form).textContent = `Avisos para ${email}`;
+    status.textContent = '';
+    dialog.showModal();
+  });
+  form.addEventListener('submit', (e) => {
+    if (!form.querySelector('input[name="tag"]:checked:enabled')) {
+      e.preventDefault();
+      status.textContent = 'elegí al menos un club o una provincia';
+      return;
+    }
+    // Buttondown opens in a new tab to confirm; the form posts natively (not fetch)
+    setTimeout(() => {
+      dialog.close();
+      $('.notify-form').reset();
+    });
   });
 }
 
 async function main() {
-  setupFeedback();
+  sendInBackground($('.feedback-form'), '¡Gracias! ¡Tu mensaje llegó volando!');
   // webcal:// makes phones and calendar apps offer to subscribe instead of downloading
   const webcal = new URL('data/salidas.ics', location.href).href.replace(/^https?:/, 'webcal:');
   document.querySelectorAll('.subscribe').forEach((a) => (a.href = webcal));
 
-  for (const dialog of [$('#viewer'), $('#detail')]) {
-    $('.close, .close-x', dialog).addEventListener('click', () => dialog.close());
+  for (const dialog of [$('#viewer'), $('#detail'), $('#alerts')]) {
+    dialog.querySelectorAll('.close, .close-x').forEach((b) => b.addEventListener('click', () => dialog.close()));
     dialog.addEventListener('click', (e) => e.target === dialog && dialog.close());
   }
   document.querySelectorAll('[data-layout]').forEach((b) => {
@@ -447,8 +504,18 @@ async function main() {
     b.addEventListener('click', () => setLayout(b.dataset.layout));
   });
 
+  // Both requests at once. Without profiles the page still works: no provinces to filter
+  // by, alerts for every club. The alerts work even when the outings fail to load.
+  const outings = fetch('data/outings.json', { cache: 'no-cache' });
+  state.profiles = await fetch('data/profiles.json', { cache: 'no-cache' })
+    .then((res) => (res.ok ? res.json() : { profiles: [] }))
+    .then((data) => data.profiles)
+    .catch(() => []);
+  state.provinceOf = new Map(state.profiles.map((p) => [p.username, p.province]));
+  setupAlerts();
+
   try {
-    const res = await fetch('data/outings.json', { cache: 'no-cache' });
+    const res = await outings;
     if (!res.ok) throw new Error(res.status);
     state.outings = (await res.json()).outings;
     const modified = res.headers.get('last-modified');
@@ -460,10 +527,15 @@ async function main() {
     return;
   }
 
-  const clubs = [...new Set(state.outings.map((o) => o.username))].sort();
-  $('#club').append(...clubs.map((u) => new Option(`@${u}`, u)));
+  $('#province').append(...provinces().map((p) => new Option(p, p)));
+  $('#province').closest('.field').hidden = !state.profiles.length;
+  fillClubs();
 
   document.querySelectorAll('.tab').forEach((b) => b.addEventListener('click', () => setView(b.dataset.view)));
+  $('#province').addEventListener('input', () => {
+    fillClubs();
+    render();
+  });
   for (const id of ['#q', '#club', '#when']) $(id).addEventListener('input', render);
   $('#prev-month').addEventListener('click', () => shiftMonth(-1));
   $('#next-month').addEventListener('click', () => shiftMonth(1));

@@ -44,8 +44,11 @@ There is no build step and no server: the page is plain HTML, CSS and JavaScript
 | Path | Owner | What |
 |---|---|---|
 | `index.html`, `app.js`, `style.css` | edited here | the page |
+| `clubes.html`, `clubes.js` | edited here | the watched accounts by province, and the "missing club" form |
+| `forms.js` | edited here | sends the splitforms forms (feedback, missing club) in the background |
 | `data/outings.json` | ig_monitor | every outing ever found, upcoming and past |
 | `data/salidas.ics` | ig_monitor | iCalendar feed, one event per outing date |
+| `data/profiles.json` | ig_monitor | the watched accounts (`username`, `name`, `province`), from ig_monitor's `config/profiles.csv` |
 | `data/images/` | ig_monitor | the first image of each outing's post |
 | `.github/workflows/pages.yml` | edited here | deploys to Pages on every push to `main` |
 | `.github/workflows/notify.yml`, `scripts/notify.mjs` | edited here | emails subscribers about new outings |
@@ -85,13 +88,14 @@ flowchart TD
     L[load data/outings.json] --> T{Tab}
     T -- Próximas --> U["expires_on >= today<br>sorted by next date"]
     T -- Anteriores --> PA["expires_on < today<br>newest first"]
-    U --> F[filters: text, club, when]
-    PA --> F2[filters: text, club]
+    U --> F[filters: text, province, club, when]
+    PA --> F2[filters: text, province, club]
     F --> GU["groups: Este fin de semana,<br>Próximos días, Más adelante,<br>Fecha a confirmar"]
     F2 --> GP[groups: by month]
 ```
 
 - **Buscar:** free text over title, location, details and account.
+- **Provincia:** the accounts of one province (from `data/profiles.json`); also narrows the club list.
 - **Club:** one Instagram account.
 - **Cuándo** (upcoming only): this weekend, next 7 days, next 30 days.
 - **Suscribirse al calendario:** a `webcal://` link to `data/salidas.ics`, so phones and calendar apps subscribe instead of downloading once.
@@ -100,7 +104,9 @@ Dates are always computed in `America/Argentina/Buenos_Aires`, whatever the visi
 
 ## Email alerts
 
-Visitors subscribe with the "Avisos por email" form in the sidebar. The subscriber list lives in [Buttondown](https://buttondown.com) (username `salidasdeaves`), which handles the confirmation email, unsubscribe links and sending.
+Visitors subscribe with the "Avisos por email" form in the sidebar, which opens a picker of clubs grouped by province. The subscriber list lives in [Buttondown](https://buttondown.com) (username `salidasdeaves`), which handles the confirmation email, unsubscribe links and sending.
+
+Each choice is a Buttondown tag on the subscriber: `todos` (every account, including new ones), `provincia:<province>` (every account of that province, including new ones) or `club:<username>`. Tags are created when first picked. Subscribing again with the same email adds tags; removing them is done in Buttondown. Without JS the form subscribes with `todos`.
 
 ```mermaid
 sequenceDiagram
@@ -116,6 +122,8 @@ sequenceDiagram
 ```
 
 - An outing counts as new when its `key` wasn't in `data/outings.json` at the push's previous commit, and it isn't already past. Several new outings in one push go out as one email.
+- The email goes to subscribers with any tag matching one of its outings (an audience filter by tag ID), and each outing's section is wrapped in `{% if '<tag>' in subscriber.tags or ... %}`, so subscribers only see the outings of their clubs.
+- Subscribers without tags get nothing: tag them `todos` in Buttondown.
 - Setup: create the Buttondown newsletter with username `salidasdeaves` (or change the form's `action` in `index.html`), then add its API key as the `BUTTONDOWN_API_KEY` Actions secret. Without the secret the workflow only prints the email.
 - Try it without sending: run the workflow by hand (Actions → Email new outings → Run workflow) with a base commit and "Only print the email" checked, or locally: `DRY_RUN=1 node scripts/notify.mjs <commit>`.
 
