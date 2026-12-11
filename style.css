@@ -275,7 +275,7 @@ main { padding-top: 20px; padding-bottom: 40px; }
 .feedback-form textarea { resize: vertical; }
 .feedback-form .btn { align-self: flex-start; }
 .feedback-form .hp { position: absolute; left: -9999px; }
-.feedback-status:empty { display: none; }
+.form-status:empty { display: none; }
 .attribution { font-size: 0.8rem; color: var(--faint); }
 .attribution a { color: inherit; }
 .notify .legend { margin-top: 0; }
@@ -363,6 +363,10 @@ main { padding-top: 20px; padding-bottom: 40px; }
 .about section { display: flex; flex-direction: column; gap: 10px; padding-top: 20px; }
 .about h2 { margin: 0; font-size: 1.4rem; font-weight: 700; }
 .about p { color: var(--ink-2); }
+.clubs-province h3 { margin: 0; font-size: 1.15rem; }
+.clubs-list { list-style: none; margin: 6px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 2px 20px; }
+.clubs-list li { min-height: 32px; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; color: var(--ink-2); }
+.clubs-list a { font-weight: 700; overflow-wrap: anywhere; }
 @media (max-width: 640px) {
   .about { padding: 4px 18px 22px; }
 }

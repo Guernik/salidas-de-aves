@@ -1,4 +1,4 @@
-// Renders data/outings.json (written by the ig-monitor publish workflow). No build step.
+// Renders data/outings.json and data/profiles.json (written by the ig-monitor publish workflow). No build step.
 const TZ = 'America/Argentina/Buenos_Aires';
 const UTC_OFFSET_H = 3; // Argentina has no DST
 const DAY_MS = 86400000;
@@ -61,6 +61,8 @@ const state = {
   view: 'upcoming',
   layout: savedLayout(),
   outings: [],
+  profiles: [], // watched accounts: { username, name, province }
+  provinceOf: new Map(), // username -> province
   day: null, // YYYY-MM-DD picked on the calendar
   month: today.slice(0, 7), // YYYY-MM shown on the calendar
 };
@@ -80,6 +82,8 @@ const viewDates = (o, view) => (view === 'upcoming' ? o.dates.filter((d) => d >=
 
 function matchesFilters(o, view) {
   const q = $('#q').value.trim().toLocaleLowerCase('es');
+  const province = $('#province').value;
+  if (province && state.provinceOf.get(o.username) !== province) return false;
   const club = $('#club').value;
   if (club && o.username !== club) return false;
   if (q) {
@@ -404,42 +408,34 @@ function shiftMonth(n) {
   render();
 }
 
-// Feedback form: sent in the background so the visitor stays on the page. Without JS
-// it still posts to splitforms and lands on their thank-you page.
-function setupFeedback() {
-  const form = $('.feedback-form');
-  const status = $('.feedback-status', form);
-  const button = $('button', form);
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    button.disabled = true;
-    status.textContent = 'Enviando…';
-    try {
-      const res = await fetch(form.action, {
-        method: 'POST',
-        headers: { Accept: 'application/json' },
-        body: new URLSearchParams(new FormData(form)),
-      });
-      const body = await res.json().catch(() => ({}));
-      if (!res.ok || !body.success) throw new Error(body.message || res.status);
-      form.reset();
-      status.textContent = '¡Gracias! ¡Tu mensaje llegó volando!';
-    } catch {
-      status.textContent = 'No se pudo enviar. Probá de nuevo en un rato o escribinos por email.';
-    } finally {
-      button.disabled = false;
-    }
-  });
+const byName = (a, b) => a.localeCompare(b, 'es');
+
+// Provinces with watched accounts, alphabetically; accounts without one are left out
+function provinces() {
+  const names = new Set(state.profiles.map((p) => p.province).filter(Boolean));
+  return [...names].sort(byName);
+}
+
+// The club filter lists the accounts with outings, only those of the chosen province
+function fillClubs() {
+  const select = $('#club');
+  const province = $('#province').value;
+  const current = select.value;
+  const clubs = [...new Set(state.outings.map((o) => o.username))]
+    .filter((u) => !province || state.provinceOf.get(u) === province)
+    .sort(byName);
+  select.replaceChildren(new Option('Todos los clubes', ''), ...clubs.map((u) => new Option(`@${u}`, u)));
+  select.value = clubs.includes(current) ? current : '';
 }
 
 async function main() {
-  setupFeedback();
+  sendInBackground($('.feedback-form'), '¡Gracias! ¡Tu mensaje llegó volando!');
   // webcal:// makes phones and calendar apps offer to subscribe instead of downloading
   const webcal = new URL('data/salidas.ics', location.href).href.replace(/^https?:/, 'webcal:');
   document.querySelectorAll('.subscribe').forEach((a) => (a.href = webcal));
 
   for (const dialog of [$('#viewer'), $('#detail')]) {
-    $('.close, .close-x', dialog).addEventListener('click', () => dialog.close());
+    dialog.querySelectorAll('.close, .close-x').forEach((b) => b.addEventListener('click', () => dialog.close()));
     dialog.addEventListener('click', (e) => e.target === dialog && dialog.close());
   }
   document.querySelectorAll('[data-layout]').forEach((b) => {
@@ -447,6 +443,11 @@ async function main() {
     b.addEventListener('click', () => setLayout(b.dataset.layout));
   });
 
+  // Both requests at once. Without profiles the page still works, with no province filter.
+  const profiles = fetch('data/profiles.json', { cache: 'no-cache' })
+    .then((res) => (res.ok ? res.json() : { profiles: [] }))
+    .then((data) => data.profiles)
+    .catch(() => []);
   try {
     const res = await fetch('data/outings.json', { cache: 'no-cache' });
     if (!res.ok) throw new Error(res.status);
@@ -460,10 +461,17 @@ async function main() {
     return;
   }
 
-  const clubs = [...new Set(state.outings.map((o) => o.username))].sort();
-  $('#club').append(...clubs.map((u) => new Option(`@${u}`, u)));
+  state.profiles = await profiles;
+  state.provinceOf = new Map(state.profiles.map((p) => [p.username, p.province]));
+  $('#province').append(...provinces().map((p) => new Option(p, p)));
+  $('#province').closest('.field').hidden = !state.profiles.length;
+  fillClubs();
 
   document.querySelectorAll('.tab').forEach((b) => b.addEventListener('click', () => setView(b.dataset.view)));
+  $('#province').addEventListener('input', () => {
+    fillClubs();
+    render();
+  });
   for (const id of ['#q', '#club', '#when']) $(id).addEventListener('input', render);
   $('#prev-month').addEventListener('click', () => shiftMonth(-1));
   $('#next-month').addEventListener('click', () => shiftMonth(1));

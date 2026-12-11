@@ -44,8 +44,11 @@ There is no build step and no server: the page is plain HTML, CSS and JavaScript
 | Path | Owner | What |
 |---|---|---|
 | `index.html`, `app.js`, `style.css` | edited here | the page |
+| `clubes.html`, `clubes.js` | edited here | the watched accounts by province, and the "missing club" form |
+| `forms.js` | edited here | sends the splitforms forms (feedback, missing club) in the background |
 | `data/outings.json` | ig_monitor | every outing ever found, upcoming and past |
 | `data/salidas.ics` | ig_monitor | iCalendar feed, one event per outing date |
+| `data/profiles.json` | ig_monitor | the watched accounts (`username`, `name`, `province`), from ig_monitor's `config/profiles.csv` |
 | `data/images/` | ig_monitor | the first image of each outing's post |
 | `.github/workflows/pages.yml` | edited here | deploys to Pages on every push to `main` |
 | `.github/workflows/notify.yml`, `scripts/notify.mjs` | edited here | emails subscribers about new outings |
@@ -85,13 +88,14 @@ flowchart TD
     L[load data/outings.json] --> T{Tab}
     T -- Próximas --> U["expires_on >= today<br>sorted by next date"]
     T -- Anteriores --> PA["expires_on < today<br>newest first"]
-    U --> F[filters: text, club, when]
-    PA --> F2[filters: text, club]
+    U --> F[filters: text, province, club, when]
+    PA --> F2[filters: text, province, club]
     F --> GU["groups: Este fin de semana,<br>Próximos días, Más adelante,<br>Fecha a confirmar"]
     F2 --> GP[groups: by month]
 ```
 
 - **Buscar:** free text over title, location, details and account.
+- **Provincia:** the accounts of one province (from `data/profiles.json`); also narrows the club list.
 - **Club:** one Instagram account.
 - **Cuándo** (upcoming only): this weekend, next 7 days, next 30 days.
 - **Suscribirse al calendario:** a `webcal://` link to `data/salidas.ics`, so phones and calendar apps subscribe instead of downloading once.
@@ -100,7 +104,7 @@ Dates are always computed in `America/Argentina/Buenos_Aires`, whatever the visi
 
 ## Email alerts
 
-Visitors subscribe with the "Avisos por email" form in the sidebar. The subscriber list lives in [Buttondown](https://buttondown.com) (username `salidasdeaves`), which handles the confirmation email, unsubscribe links and sending.
+Visitors subscribe with the "Avisos por email" form in the sidebar and get every new outing, from every club. The subscriber list lives in [Buttondown](https://buttondown.com) (username `salidasdeaves`), which handles the confirmation email, unsubscribe links and sending.
 
 ```mermaid
 sequenceDiagram

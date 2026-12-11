@@ -20,7 +20,7 @@
     <div class="intro">
       <h1>Salidas de aves</h1>
       <p class="lede">Próximas salidas de observación y fotografía de aves en Argentina.</p>
-      <p class="byline">Creado por Emilio Guernik · <a href="acerca.html">Acerca de este sitio</a></p>
+      <p class="byline">Creado por Emilio Guernik · <a href="clubes.html">Clubes que seguimos</a> · <a href="acerca.html">Acerca de este sitio</a></p>
     </div>
     <figure class="plate hero">
       <img class="bird" src="images/birds/tero.webp" width="582" height="640" alt="Lámina de un tero, por Henrik Grönvold (1920)">
@@ -41,6 +41,11 @@
           <span class="sr-only">Buscar</span>
           <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
           <input id="q" type="search" placeholder="Buscar lugar, título o club" autocomplete="off">
+        </label>
+        <label class="field">
+          <span class="sr-only">Provincia</span>
+          <select id="province"><option value="">Todas las provincias</option></select>
+          <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
         </label>
         <label class="field">
           <span class="sr-only">Club</span>
@@ -96,7 +101,7 @@
             <input type="hidden" name="embed" value="1">
             <button type="submit" class="btn">Suscribirme</button>
           </form>
-          <p class="hand legend">te llega un email para confirmar; podés darte de baja cuando quieras</p>
+          <p class="hand legend">vas a recibir salidas de todos los COA de Argentina. Te llega un email para confirmar; podés darte de baja cuando quieras</p>
         </section>
 
         <section class="panel notify" aria-labelledby="ics-title">
@@ -111,7 +116,7 @@
 
         <section class="panel notify" aria-labelledby="feedback-title">
           <h2 id="feedback-title">Contanos</h2>
-          <p>¿Falta un club, viste un error o tenés una idea? Escribinos.</p>
+          <p>¿Viste un error o tenés una idea? Escribinos. Si falta un club, sumalo desde <a href="clubes.html#sumar">los clubes que seguimos</a>.</p>
           <form class="feedback-form" action="https://splitforms.com/api/submit" method="post">
             <input type="hidden" name="access_key" value="103d5312e23f4249bb9bdec57ac35711">
             <label class="sr-only" for="feedback-message">Mensaje</label>
@@ -122,7 +127,7 @@
             <input id="feedback-email" type="email" name="email" placeholder="tu@email.com" autocomplete="email" required>
             <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
             <button type="submit" class="btn">Enviar</button>
-            <p class="hand legend feedback-status" aria-live="polite"></p>
+            <p class="hand legend form-status" aria-live="polite"></p>
           </form>
           <p class="contact-line">O por email: <a href="mailto:aves@emilioguernik.com">aves@emilioguernik.com</a></p>
           <p class="attribution">Formulario de <a href="https://splitforms.com" target="_blank" rel="noopener">splitforms</a></p>
@@ -136,7 +141,7 @@
       <p>Las salidas se detectan automáticamente a partir de las publicaciones, así que puede haber errores. Confirmá fecha, horario e inscripción en la publicación original.</p>
       <p class="credit">Láminas de Henrik Grönvold para <a href="https://archive.org/details/birdsoflaplata02huds"><em>The Birds of La Plata</em></a> de W. H. Hudson (1920), de dominio público.</p>
       <p id="updated"></p>
-      <p class="byline">Creado por Emilio Guernik · <a href="acerca.html">Acerca de este sitio</a></p>
+      <p class="byline">Creado por Emilio Guernik · <a href="clubes.html">Clubes que seguimos</a> · <a href="acerca.html">Acerca de este sitio</a></p>
     </div>
     <figure class="plate">
       <img class="bird" src="images/birds/chorlito-cabezon.webp" width="640" height="323" alt="Lámina de un chorlito cabezón, por Henrik Grönvold (1920)" loading="lazy">
@@ -211,6 +216,7 @@
     </div>
   </template>
 
+  <script src="forms.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

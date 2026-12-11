@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clubes · Salidas de aves</title>
+  <meta name="description" content="Los clubes y cuentas de Instagram de los que Salidas de aves toma las salidas.">
+  <meta name="theme-color" content="#F3EFDF">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="images/icons/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Alegreya+Sans:wght@400;500;700&family=Patrick+Hand&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top wrap">
+    <div class="intro">
+      <p class="back"><a href="./">← Volver a las salidas</a></p>
+      <h1>Clubes que seguimos</h1>
+      <p class="lede">Las cuentas de Instagram de las que tomamos las salidas.</p>
+    </div>
+    <figure class="plate hero">
+      <img class="bird" src="images/birds/lechucita-vizcachera.webp" width="586" height="640" alt="Lámina de una lechucita vizcachera, por Henrik Grönvold (1920)">
+      <figcaption class="hand">lechucita vizcachera<br>(Athene cunicularia)</figcaption>
+    </figure>
+  </header>
+
+  <main class="wrap">
+    <article class="page about">
+      <section>
+        <p id="clubs-count">Cargando clubes…</p>
+      </section>
+      <div id="clubs"></div>
+
+      <section id="sumar">
+        <h2>¿Falta un club?</h2>
+        <p>Si conocés un COA u otro grupo que publica salidas de aves en Instagram y no está en la lista, contanos cuál es.</p>
+        <form class="feedback-form" action="https://splitforms.com/api/submit" method="post">
+          <input type="hidden" name="access_key" value="103d5312e23f4249bb9bdec57ac35711">
+          <input type="hidden" name="subject" value="Club faltante">
+          <label class="sr-only" for="club-instagram">Instagram del club</label>
+          <input id="club-instagram" type="text" name="instagram" placeholder="Instagram del club, por ejemplo @coapalermo" autocomplete="off" required>
+          <label class="sr-only" for="club-place">Localidad y provincia</label>
+          <input id="club-place" type="text" name="place" placeholder="Localidad y provincia" autocomplete="off">
+          <label class="sr-only" for="club-message">Comentario</label>
+          <textarea id="club-message" name="message" rows="3" placeholder="Comentario (opcional)"></textarea>
+          <label class="sr-only" for="club-email">Tu email</label>
+          <input id="club-email" type="email" name="email" placeholder="Tu email, por si tenemos dudas (opcional)" autocomplete="email">
+          <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button type="submit" class="btn">Enviar</button>
+          <p class="hand legend form-status" aria-live="polite"></p>
+        </form>
+      </section>
+    </article>
+  </main>
+
+  <footer class="wrap foot">
+    <div>
+      <p class="byline">Creado por Emilio Guernik · <a href="./">Salidas de aves</a> · <a href="acerca.html">Acerca de este sitio</a></p>
+    </div>
+    <figure class="plate">
+      <img class="bird" src="images/birds/chorlito-cabezon.webp" width="640" height="323" alt="Lámina de un chorlito cabezón, por Henrik Grönvold (1920)" loading="lazy">
+      <figcaption class="hand">chorlito cabezón</figcaption>
+    </figure>
+  </footer>
+
+  <script src="forms.js"></script>
+  <script src="clubes.js"></script>
+</body>
+</html>
