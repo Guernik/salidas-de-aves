@@ -2,19 +2,19 @@
 
 ## UI redesign
 
-- Un-clutter the page.
-- Remove the button in the header.
-- Add a detailed section about me.
+- Un-clutter the page; the sidebar now has four panels (calendar, email alerts, calendar subscription, feedback).
+- Add a detailed section about me in `acerca.html`.
 
-## "Esto no es una salida" report
+## All COAs in Argentina
 
-- Each outing gets a report button for visitors to flag posts that aren't outings.
+- Fetch Instagram posts from every COA in the country, not only CABA and GBA.
+- Filter outings by province.
+- Subscribe to updates for selected COAs, with a selector grouped by province.
 
-## Admin removal
+## Done
 
-- Quick way for me to remove a specific outing, since the classifier often marks non-outings as outings.
-- Removal must survive ig_monitor regenerating `data/` on each run.
-
-## Classifier negative cases
-
-- Add recently found false positives to ig_monitor's classifier as negative examples.
+- Removed the button in the header (calendar subscribe moved to the sidebar).
+- "¿No es una salida?" report button on each outing; the first report of an outing notifies me with its remove link.
+- Admin removal: signed remove link in the digests and `just remove-outing`; the site republishes right away and removals survive ig_monitor's regeneration of `data/`.
+- Classifier negative cases: the Aves Argentinas course posts, and courses no longer count as outings.
+- Feedback form (splitforms) in the sidebar.
