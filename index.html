@@ -94,16 +94,14 @@
 
         <section class="panel notify" aria-labelledby="notify-title">
           <h2 id="notify-title">Avisos por email</h2>
-          <p>Recibí un email cuando aparece una salida nueva de los clubes que elijas.</p>
-          <!-- Without JS this subscribes to every club; with JS it opens the club picker (#alerts) -->
+          <p>Recibí un email cuando aparece una salida nueva.</p>
           <form class="notify-form" action="https://buttondown.com/api/emails/embed-subscribe/salidasdeaves" method="post" target="_blank">
             <label class="sr-only" for="notify-email">Tu email</label>
             <input id="notify-email" type="email" name="email" placeholder="tu@email.com" autocomplete="email" required>
             <input type="hidden" name="embed" value="1">
-            <input type="hidden" name="tag" value="todos">
             <button type="submit" class="btn">Suscribirme</button>
           </form>
-          <p class="hand legend">te llega un email para confirmar; podés darte de baja cuando quieras</p>
+          <p class="hand legend">vas a recibir salidas de todos los COA de Argentina. Te llega un email para confirmar; podés darte de baja cuando quieras</p>
         </section>
 
         <section class="panel notify" aria-labelledby="ics-title">
@@ -162,34 +160,6 @@
     </button>
     <div class="detail-slot"></div>
   </dialog>
-
-  <!-- Club picker for email alerts. Each checked box becomes a Buttondown tag:
-       todos, provincia:<province> or club:<username> (see scripts/notify.mjs). -->
-  <dialog id="alerts" aria-labelledby="alerts-title">
-    <form class="alerts-form" action="https://buttondown.com/api/emails/embed-subscribe/salidasdeaves" method="post" target="_blank">
-      <button type="button" class="close-x" aria-label="Cerrar">
-        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
-      </button>
-      <h2 id="alerts-title">¿De qué clubes querés avisos?</h2>
-      <p class="alerts-email"></p>
-      <input type="hidden" name="email">
-      <input type="hidden" name="embed" value="1">
-      <label class="check all"><input type="checkbox" name="tag" value="todos" checked> Todos los clubes, incluidos los que se sumen</label>
-      <fieldset class="alerts-provinces" disabled><legend class="sr-only">Por provincia o por club</legend></fieldset>
-      <p class="alerts-status hand" aria-live="polite"></p>
-      <p class="alerts-actions">
-        <button type="submit" class="btn">Suscribirme</button>
-        <button type="button" class="close">Cancelar</button>
-      </p>
-    </form>
-  </dialog>
-
-  <template id="alerts-province">
-    <fieldset class="alerts-province">
-      <legend><label class="check"><input type="checkbox" name="tag"> <span class="province-name"></span> <span class="hint">toda la provincia</span></label></legend>
-      <ul class="alerts-clubs"></ul>
-    </fieldset>
-  </template>
 
   <template id="day">
     <section class="page">

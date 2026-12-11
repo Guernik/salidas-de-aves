@@ -310,30 +310,6 @@ main { padding-top: 20px; padding-bottom: 40px; }
 .close-x { position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--rule); border-radius: 50%; background: #FFFFFF; color: var(--ink-2); cursor: pointer; }
 .close-x:hover { color: var(--ink); border-color: var(--field); }
 
-/* Email alerts club picker */
-#alerts { width: min(92vw, 720px); max-height: 90vh; padding: 0; border: 1px solid var(--rule-2); border-radius: 10px; background: var(--sheet); color: var(--ink); }
-#alerts::backdrop { background: rgba(59, 47, 36, 0.55); }
-.alerts-form { display: flex; flex-direction: column; gap: 12px; padding: 22px; }
-.alerts-form h2 { margin: 0; padding-right: 48px; font-size: 1.5rem; font-weight: 500; }
-.alerts-email { color: var(--ink-3); overflow-wrap: anywhere; }
-.check { display: flex; align-items: baseline; gap: 10px; min-height: 32px; cursor: pointer; }
-.check input { flex: 0 0 auto; width: 18px; height: 18px; margin: 0; accent-color: var(--sage); transform: translateY(3px); }
-.check .hint { font-size: 0.9rem; color: var(--faint); }
-.check.all { font-weight: 700; }
-.alerts-provinces { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; border: 0; min-width: 0; }
-.alerts-provinces:disabled { opacity: 0.5; }
-.alerts-province { margin: 0; padding: 10px 14px; border: 1px solid var(--rule); border-radius: 8px; background: #FFFFFF; min-width: 0; }
-.alerts-province legend { padding: 0 6px; margin-left: -6px; font-weight: 700; background: #FFFFFF; }
-.alerts-province:disabled .alerts-clubs { opacity: 0.5; }
-.alerts-clubs { list-style: none; margin: 4px 0 0; padding: 0 0 0 28px; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 4px 16px; }
-.alerts-clubs .check { min-width: 0; padding: 2px 0; }
-.check .club { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
-.check .club .hint { overflow-wrap: anywhere; }
-.alerts-status:empty { display: none; }
-.alerts-status { font-size: 1.1rem; color: var(--rufous); }
-.alerts-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; position: sticky; bottom: -22px; margin: 0 -22px -22px; padding: 14px 22px; border-top: 1px solid var(--rule); background: var(--sheet); }
-#alerts .close-x { z-index: 1; }
-
 .close { min-height: 40px; padding: 0 14px; border: 1px solid var(--field); border-radius: 6px; background: #FFFFFF; font: 500 1rem var(--sans); color: var(--ink); cursor: pointer; }
 
 /* Narrow screens: no perched birds, rows stack */

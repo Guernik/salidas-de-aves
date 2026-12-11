@@ -428,74 +428,13 @@ function fillClubs() {
   select.value = clubs.includes(current) ? current : '';
 }
 
-// Email alerts: the sidebar form opens a club picker grouped by province. The picker's
-// form posts to Buttondown with one tag per checked box (todos, provincia:<p>, club:<u>);
-// scripts/notify.mjs sends each outing only to the subscribers whose tags match it.
-function setupAlerts() {
-  const dialog = $('#alerts');
-  const form = $('.alerts-form', dialog);
-  const all = $('input[value="todos"]', form);
-  const box = $('.alerts-provinces', form);
-  const status = $('.alerts-status', form);
-
-  // Accounts without a province (e.g. national ones) go last, with no whole-group box
-  const byProvince = new Map(provinces().map((p) => [p, []]));
-  for (const p of state.profiles) {
-    const key = p.province || null;
-    byProvince.set(key, [...(byProvince.get(key) ?? []), p]);
-  }
-  for (const [province, clubs] of byProvince) {
-    const node = $('#alerts-province').content.firstElementChild.cloneNode(true);
-    const whole = $('legend input', node);
-    if (province) {
-      whole.value = `provincia:${province}`;
-      $('.province-name', node).textContent = province;
-      // A whole province covers its clubs, including any added later
-      whole.addEventListener('change', () => (node.disabled = whole.checked));
-    } else {
-      $('legend', node).textContent = 'Otras cuentas';
-    }
-    $('.alerts-clubs', node).append(...clubs.sort((a, b) => byName(a.name, b.name)).map((p) => {
-      const li = document.createElement('li');
-      li.innerHTML = '<label class="check"><input type="checkbox" name="tag"> <span class="club"><span class="name"></span><span class="hint"></span></span></label>';
-      $('input', li).value = `club:${p.username}`;
-      $('.name', li).textContent = p.name;
-      $('.hint', li).textContent = `@${p.username}`;
-      return li;
-    }));
-    box.append(node);
-  }
-  all.addEventListener('change', () => (box.disabled = all.checked));
-
-  $('.notify-form').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const email = $('#notify-email').value.trim();
-    form.elements.email.value = email;
-    $('.alerts-email', form).textContent = `Avisos para ${email}`;
-    status.textContent = '';
-    dialog.showModal();
-  });
-  form.addEventListener('submit', (e) => {
-    if (!form.querySelector('input[name="tag"]:checked:enabled')) {
-      e.preventDefault();
-      status.textContent = 'elegí al menos un club o una provincia';
-      return;
-    }
-    // Buttondown opens in a new tab to confirm; the form posts natively (not fetch)
-    setTimeout(() => {
-      dialog.close();
-      $('.notify-form').reset();
-    });
-  });
-}
-
 async function main() {
   sendInBackground($('.feedback-form'), '¡Gracias! ¡Tu mensaje llegó volando!');
   // webcal:// makes phones and calendar apps offer to subscribe instead of downloading
   const webcal = new URL('data/salidas.ics', location.href).href.replace(/^https?:/, 'webcal:');
   document.querySelectorAll('.subscribe').forEach((a) => (a.href = webcal));
 
-  for (const dialog of [$('#viewer'), $('#detail'), $('#alerts')]) {
+  for (const dialog of [$('#viewer'), $('#detail')]) {
     dialog.querySelectorAll('.close, .close-x').forEach((b) => b.addEventListener('click', () => dialog.close()));
     dialog.addEventListener('click', (e) => e.target === dialog && dialog.close());
   }
@@ -504,18 +443,13 @@ async function main() {
     b.addEventListener('click', () => setLayout(b.dataset.layout));
   });
 
-  // Both requests at once. Without profiles the page still works: no provinces to filter
-  // by, alerts for every club. The alerts work even when the outings fail to load.
-  const outings = fetch('data/outings.json', { cache: 'no-cache' });
-  state.profiles = await fetch('data/profiles.json', { cache: 'no-cache' })
+  // Both requests at once. Without profiles the page still works, with no province filter.
+  const profiles = fetch('data/profiles.json', { cache: 'no-cache' })
     .then((res) => (res.ok ? res.json() : { profiles: [] }))
     .then((data) => data.profiles)
     .catch(() => []);
-  state.provinceOf = new Map(state.profiles.map((p) => [p.username, p.province]));
-  setupAlerts();
-
   try {
-    const res = await outings;
+    const res = await fetch('data/outings.json', { cache: 'no-cache' });
     if (!res.ok) throw new Error(res.status);
     state.outings = (await res.json()).outings;
     const modified = res.headers.get('last-modified');
@@ -527,6 +461,8 @@ async function main() {
     return;
   }
 
+  state.profiles = await profiles;
+  state.provinceOf = new Map(state.profiles.map((p) => [p.username, p.province]));
   $('#province').append(...provinces().map((p) => new Option(p, p)));
   $('#province').closest('.field').hidden = !state.profiles.length;
   fillClubs();

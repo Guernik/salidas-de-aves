@@ -1,11 +1,6 @@
 // Emails subscribers about outings that appeared in data/outings.json since a given commit.
 // Run by .github/workflows/notify.yml after ig_monitor pushes new data. No dependencies.
 //
-// Subscribers pick clubs in the site's alerts picker, stored as Buttondown tags: "todos",
-// "provincia:<province>" or "club:<username>" (province from data/profiles.json). One email
-// goes to every subscriber with a matching tag, and each outing's section is wrapped in a
-// Buttondown template condition, so a subscriber only sees the outings of their clubs.
-//
 //   node scripts/notify.mjs <base-commit>
 //
 // Env: BUTTONDOWN_API_KEY (without it, or with DRY_RUN=1, the email is only printed),
@@ -16,8 +11,6 @@ import { readFileSync } from 'node:fs';
 const TZ = 'America/Argentina/Buenos_Aires';
 const SITE = (process.env.SITE_URL || 'https://salidasdeaves.com/').replace(/\/?$/, '/');
 const FILE = 'data/outings.json';
-const PROFILES = 'data/profiles.json';
-const API = 'https://api.buttondown.com/v1';
 
 const base = process.argv[2];
 if (!base || /^0+$/.test(base)) {
@@ -49,19 +42,6 @@ if (!fresh.length) {
   process.exit(0);
 }
 
-let provinceOf = new Map();
-try {
-  provinceOf = new Map(JSON.parse(readFileSync(PROFILES, 'utf8')).profiles.map((p) => [p.username, p.province]));
-} catch {
-  console.log(`Can't read ${PROFILES}: outings go to "todos" and club subscribers only.`);
-}
-
-// The Buttondown tags that get an outing
-function tagsFor(o) {
-  const province = provinceOf.get(o.username);
-  return ['todos', `club:${o.username}`, ...(province ? [`provincia:${province}`] : [])];
-}
-
 // Same date wording as the page
 const noon = (iso) => new Date(`${iso}T12:00:00Z`);
 const fmt = (opts) => new Intl.DateTimeFormat('es-AR', { ...opts, timeZone: 'UTC' });
@@ -88,61 +68,35 @@ function section(o) {
   return lines.join('\n');
 }
 
-// Buttondown templating: the section only renders for subscribers with one of its tags.
-// Tags are usernames and province names, never quotes.
-function forTags(o, text) {
-  const test = tagsFor(o).map((t) => `'${t}' in subscriber.tags`).join(' or ');
-  return `{% if ${test} %}\n\n${text}\n\n{% endif %}`;
-}
-
-// Subscribers may see only some of the outings, so the wording doesn't count them
-const subject = fresh.length === 1 ? `Nueva salida: ${fresh[0].title}` : 'Nuevas salidas de aves';
+const subject = fresh.length === 1
+  ? `Nueva salida: ${fresh[0].title}`
+  : `${fresh.length} salidas de aves nuevas`;
 const body = [
-  'Hay salidas nuevas de los clubes que seguís.',
-  ...fresh.map((o) => forTags(o, section(o))),
+  fresh.length === 1 ? 'Se publicó una salida nueva.' : `Se publicaron ${fresh.length} salidas nuevas.`,
+  ...fresh.map(section),
   '---',
-  `Las salidas se detectan automáticamente, así que puede haber errores: confirmá fecha, horario e inscripción en la publicación original. Todas las salidas en [Salidas de aves](${SITE}). Para sumar clubes, volvé a suscribirte desde el sitio con el mismo email.`,
+  `Las salidas se detectan automáticamente, así que puede haber errores: confirmá fecha, horario e inscripción en la publicación original. Todas las salidas en [Salidas de aves](${SITE}).`,
 ].join('\n\n');
-const audience = [...new Set(fresh.flatMap(tagsFor))];
 
 const key = process.env.BUTTONDOWN_API_KEY;
 if (!key || process.env.DRY_RUN === '1') {
-  console.log(`${key ? 'DRY_RUN' : 'No BUTTONDOWN_API_KEY'}: not sending.\n\nTo tags: ${audience.join(', ')}\nSubject: ${subject}\n\n${body}`);
+  console.log(`${key ? 'DRY_RUN' : 'No BUTTONDOWN_API_KEY'}: not sending.\n\nSubject: ${subject}\n\n${body}`);
   process.exit(0);
 }
 
-async function api(path, options = {}) {
-  const res = await fetch(`${API}${path}`, { ...options, headers: { Authorization: `Token ${key}`, 'Content-Type': 'application/json', ...options.headers } });
-  const text = await res.text();
-  if (!res.ok) {
-    console.error(`Buttondown answered ${res.status} to ${path}: ${text}`);
-    process.exit(1);
-  }
-  return JSON.parse(text);
-}
-
-// Audience filters take tag IDs. A tag nobody picked yet doesn't exist: nobody to send to.
-const tagIds = new Map();
-for (let page = 1; ; page++) {
-  const data = await api(`/tags?page_size=1000&page=${page}`);
-  for (const t of data.results) tagIds.set(t.name, t.id);
-  if (!data.next) break;
-}
-const ids = audience.filter((t) => tagIds.has(t)).map((t) => tagIds.get(t));
-if (!ids.length) {
-  console.log(`No subscriber has any of the tags ${audience.join(', ')}: not sending.`);
-  process.exit(0);
-}
-
-await api('/emails', {
+const res = await fetch('https://api.buttondown.com/v1/emails', {
   method: 'POST',
-  // Buttondown requires this to create an email that sends right away
-  headers: { 'X-Buttondown-Live-Dangerously': 'true' },
-  body: JSON.stringify({
-    subject,
-    body,
-    status: 'about_to_send',
-    filters: { predicate: 'or', groups: [], filters: ids.map((id) => ({ field: 'subscriber.tags', operator: 'contains', value: id })) },
-  }),
+  headers: {
+    Authorization: `Token ${key}`,
+    'Content-Type': 'application/json',
+    // Buttondown requires this to create an email that sends right away
+    'X-Buttondown-Live-Dangerously': 'true',
+  },
+  body: JSON.stringify({ subject, body, status: 'about_to_send' }),
 });
-console.log(`Sent "${subject}" to ${audience.filter((t) => tagIds.has(t)).join(', ')} (${fresh.map((o) => o.key).join(', ')}).`);
+const text = await res.text();
+if (!res.ok) {
+  console.error(`Buttondown answered ${res.status}: ${text}`);
+  process.exit(1);
+}
+console.log(`Sent "${subject}" (${fresh.map((o) => o.key).join(', ')}).`);

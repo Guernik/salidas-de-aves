@@ -104,9 +104,7 @@ Dates are always computed in `America/Argentina/Buenos_Aires`, whatever the visi
 
 ## Email alerts
 
-Visitors subscribe with the "Avisos por email" form in the sidebar, which opens a picker of clubs grouped by province. The subscriber list lives in [Buttondown](https://buttondown.com) (username `salidasdeaves`), which handles the confirmation email, unsubscribe links and sending.
-
-Each choice is a Buttondown tag on the subscriber: `todos` (every account, including new ones), `provincia:<province>` (every account of that province, including new ones) or `club:<username>`. Tags are created when first picked. Subscribing again with the same email adds tags; removing them is done in Buttondown. Without JS the form subscribes with `todos`.
+Visitors subscribe with the "Avisos por email" form in the sidebar and get every new outing, from every club. The subscriber list lives in [Buttondown](https://buttondown.com) (username `salidasdeaves`), which handles the confirmation email, unsubscribe links and sending.
 
 ```mermaid
 sequenceDiagram
@@ -122,8 +120,6 @@ sequenceDiagram
 ```
 
 - An outing counts as new when its `key` wasn't in `data/outings.json` at the push's previous commit, and it isn't already past. Several new outings in one push go out as one email.
-- The email goes to subscribers with any tag matching one of its outings (an audience filter by tag ID), and each outing's section is wrapped in `{% if '<tag>' in subscriber.tags or ... %}`, so subscribers only see the outings of their clubs.
-- Subscribers without tags get nothing: tag them `todos` in Buttondown.
 - Setup: create the Buttondown newsletter with username `salidasdeaves` (or change the form's `action` in `index.html`), then add its API key as the `BUTTONDOWN_API_KEY` Actions secret. Without the secret the workflow only prints the email.
 - Try it without sending: run the workflow by hand (Actions → Email new outings → Run workflow) with a base commit and "Only print the email" checked, or locally: `DRY_RUN=1 node scripts/notify.mjs <commit>`.
 
