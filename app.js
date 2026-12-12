@@ -313,7 +313,11 @@ function openDetail(o, listed, view) {
   }
   const day = listed ? longDay(listed) : view === 'upcoming' ? 'Fecha a confirmar' : 'Sin fecha';
   $('.detail-when', body).textContent = o.start_time ? `${day} · ${o.start_time} h` : day;
-  $('.detail-text', body).append(info(o, listed, view));
+  const text = info(o, listed, view);
+  // The popup skips the AI summary and keeps the share buttons in view, pinned to its bottom
+  $('.note', text)?.remove();
+  $('.detail-actions', dialog).replaceChildren($('.share', text));
+  $('.detail-text', body).append(text);
   $('.detail-slot', dialog).replaceChildren(body);
   dialog.setAttribute('aria-label', o.title || 'Salida de observación de aves');
   dialog.showModal();
