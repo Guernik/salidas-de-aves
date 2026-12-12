@@ -136,6 +136,18 @@ DESCRIPTION:Llevá mate. Inscripción por email a coaloberia@gmail.com\nPub
 URL:https://www.instagram.com/p/DgJAh1MisH0/
 END:VEVENT
 BEGIN:VEVENT
+UID:coaloberia-2026-12-13-2026-12-13@salidas-de-aves
+DTSTAMP:20261212T033234Z
+DTSTART:20261213T130000Z
+DTEND:20261213T160000Z
+SUMMARY:Relevamiento Nacional de Aves Rapaces Urbanas (@coaloberia)
+LOCATION:Plaza Nitre\, Lobería (Tamangueyú\, Jardín Educativo)
+DESCRIPTION:Domingo 13/12/2026 de 10 a 11 hs en Plaza Nitre\, Lobería. No 
+ caption\; sign-up details not stated.\nPublicación: https://www.instagram
+ .com/p/Dg1WIyBGkml/
+URL:https://www.instagram.com/p/Dg1WIyBGkml/
+END:VEVENT
+BEGIN:VEVENT
 UID:coapalermo-2026-11-28-2026-11-28@salidas-de-aves
 DTSTAMP:20261125T000253Z
 DTSTART:20261128T120000Z
