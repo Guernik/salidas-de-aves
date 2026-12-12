@@ -23,6 +23,11 @@ function longDay(iso) {
   return cap(`${fmtWeekday.format(d)} ${d.getUTCDate()} de ${fmtMonth.format(d)}${year}`);
 }
 
+// Shared links go to s/<slug>.html (scripts/share-pages.mjs), whose link preview shows the
+// flyer, then on to ?salida=<key>, which opens the outing here
+const shareSlug = (key) => key.replace(/[^\w-]+/g, '-');
+const LINK_PARAM = 'salida';
+
 // "¿No es una salida?" reports go to ig-monitor, which tells the admin
 const REPORT_URL = 'https://ig-monitor.hackwhite.com/webhook/ig-monitor/report';
 const REPORTED_KEY = 'reported';
@@ -193,6 +198,8 @@ function info(o, listed, view) {
   if (o.caption) $('.caption p', node).textContent = o.caption;
   else $('.caption', node).remove();
 
+  setupShare($('.share', node), o, listed);
+
   const report = $('.report', node);
   const thanks = 'Gracias, lo vamos a revisar.';
   if (reportedKeys().has(o.key)) report.textContent = thanks;
@@ -214,6 +221,46 @@ function info(o, listed, view) {
     });
   }
   return node;
+}
+
+// The phone's share sheet (WhatsApp, etc.) when there is one; otherwise WhatsApp's web
+// link and a copy button. The link previews with the flyer (see shareSlug).
+function setupShare(box, o, listed) {
+  const url = new URL(`s/${shareSlug(o.key)}`, location.href).href;
+  const day = listed ? longDay(listed) : 'Fecha a confirmar';
+  const text = [o.title || 'Salida de observación de aves', o.start_time ? `${day}, ${o.start_time} h` : day, o.location].filter(Boolean).join('\n');
+
+  if (navigator.share) {
+    $('.whatsapp', box).remove();
+    $('.copy', box).remove();
+    $('.native', box).addEventListener('click', () => {
+      navigator.share({ text, url }).catch(() => {}); // cancelled by the visitor
+    });
+    return;
+  }
+  $('.native', box).remove();
+  $('.whatsapp', box).href = `https://wa.me/?text=${encodeURIComponent(`${text}\n${url}`)}`;
+  const copy = $('.copy', box);
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(url);
+      copy.textContent = '¡Enlace copiado!';
+    } catch {
+      copy.textContent = 'No se pudo copiar';
+    }
+    setTimeout(() => (copy.textContent = 'Copiar enlace'), 2500);
+  });
+}
+
+// A shared link (?salida=<key>) opens that outing, in the tab it belongs to
+function openLinked() {
+  const key = new URLSearchParams(location.search).get(LINK_PARAM);
+  const o = key && state.outings.find((x) => x.key === key);
+  if (!o) return;
+  const view = isUpcoming(o) ? 'upcoming' : 'past';
+  if (view !== state.view) setView(view);
+  const dates = viewDates(o, view);
+  openDetail(o, (view === 'upcoming' ? dates[0] : dates.at(-1)) ?? null, view);
 }
 
 function setTime(el, o) {
@@ -438,6 +485,14 @@ async function main() {
     dialog.querySelectorAll('.close, .close-x').forEach((b) => b.addEventListener('click', () => dialog.close()));
     dialog.addEventListener('click', (e) => e.target === dialog && dialog.close());
   }
+  // Closing a shared outing leaves a plain URL, so reloading doesn't open it again
+  $('#detail').addEventListener('close', () => {
+    const url = new URL(location.href);
+    if (url.searchParams.has(LINK_PARAM)) {
+      url.searchParams.delete(LINK_PARAM);
+      history.replaceState(null, '', url);
+    }
+  });
   document.querySelectorAll('[data-layout]').forEach((b) => {
     b.setAttribute('aria-pressed', String(b.dataset.layout === state.layout));
     b.addEventListener('click', () => setLayout(b.dataset.layout));
@@ -476,6 +531,7 @@ async function main() {
   $('#prev-month').addEventListener('click', () => shiftMonth(-1));
   $('#next-month').addEventListener('click', () => shiftMonth(1));
   render();
+  openLinked();
 }
 
 main();

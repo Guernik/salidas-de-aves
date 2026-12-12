@@ -1,6 +1,7 @@
 name: Deploy to GitHub Pages
 # The page (index.html, app.js, style.css) is edited here; data/ is committed by the
 # ig-monitor publish workflow (github.com/Guernik/ig_monitor). Every push redeploys.
+# s/ (share pages) is generated here from data/outings.json.
 
 on:
   push:
@@ -23,6 +24,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Per-outing pages for link previews when sharing (s/, not committed)
+      - run: node scripts/share-pages.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

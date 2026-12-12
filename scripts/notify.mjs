@@ -7,8 +7,8 @@
 //      SITE_URL (defaults to https://salidasdeaves.com/).
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
+import { longDay, today as todayIn } from './dates.mjs';
 
-const TZ = 'America/Argentina/Buenos_Aires';
 const SITE = (process.env.SITE_URL || 'https://salidasdeaves.com/').replace(/\/?$/, '/');
 const FILE = 'data/outings.json';
 
@@ -32,7 +32,7 @@ if (!before) {
   process.exit(0);
 }
 const known = new Set(before.map((o) => o.key));
-const today = new Intl.DateTimeFormat('en-CA', { timeZone: TZ }).format(new Date());
+const today = todayIn();
 const fresh = JSON.parse(readFileSync(FILE, 'utf8'))
   .outings.filter((o) => !known.has(o.key) && o.expires_on >= today)
   .sort((a, b) => (a.dates[0] || '9999').localeCompare(b.dates[0] || '9999'));
@@ -41,14 +41,6 @@ if (!fresh.length) {
   console.log('No new upcoming outings.');
   process.exit(0);
 }
-
-// Same date wording as the page
-const noon = (iso) => new Date(`${iso}T12:00:00Z`);
-const fmt = (opts) => new Intl.DateTimeFormat('es-AR', { ...opts, timeZone: 'UTC' });
-const fmtWeekday = fmt({ weekday: 'long' });
-const fmtMonth = fmt({ month: 'long' });
-const cap = (s) => s.charAt(0).toLocaleUpperCase('es') + s.slice(1);
-const longDay = (iso) => cap(`${fmtWeekday.format(noon(iso))} ${noon(iso).getUTCDate()} de ${fmtMonth.format(noon(iso))}`);
 
 // Captions come from Instagram: keep markdown characters literal
 const md = (s) => String(s ?? '').replace(/([\\`*_\[\]<>])/g, '\\$1').replace(/\s*\n\s*/g, ' ');
