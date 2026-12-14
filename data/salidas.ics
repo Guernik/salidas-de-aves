@@ -33,6 +33,18 @@ DESCRIPTION:Cupos completos\; se suspende por lluvia. Semana del Canto de l
 URL:https://www.instagram.com/p/DgyKR7aByLw/
 END:VEVENT
 BEGIN:VEVENT
+UID:avesargentinas-2026-12-20-2026-12-20@salidas-de-aves
+DTSTAMP:20261214T180010Z
+DTSTART;VALUE=DATE:20261220
+DTEND;VALUE=DATE:20261221
+SUMMARY:Salida para explorar la naturaleza (@avesargentinas)
+LOCATION:Reserva Ecológica Costanera Sur
+DESCRIPTION:Inscripción obligatoria hasta el jueves 17 de diciembre o hast
+ a completar cupos\; comentar INFO para recibir el link\; se suspende por l
+ luvia.\nPublicación: https://www.instagram.com/p/Dg8DBWFBcDl/
+URL:https://www.instagram.com/p/Dg8DBWFBcDl/
+END:VEVENT
+BEGIN:VEVENT
 UID:coa_pecho_colorado-2026-12-12-2026-12-12@salidas-de-aves
 DTSTAMP:20261210T220403Z
 DTSTART:20261212T210000Z
