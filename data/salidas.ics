@@ -202,6 +202,16 @@ DESCRIPTION:Meet at the Estación Saludable del Lago de Regatas at 9h\; wal
 URL:https://www.instagram.com/p/DgoG5vgMyTQ/
 END:VEVENT
 BEGIN:VEVENT
+UID:coaselvademontiel-2026-12-18-2026-12-18@salidas-de-aves
+DTSTAMP:20261214T003700Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261219
+SUMMARY:Salida nocturna de observación de aves (@coaselvademontiel)
+DESCRIPTION:Incluye acampe. No se indica punto de encuentro\, costo ni cóm
+ o inscribirse.\nPublicación: https://www.instagram.com/p/Dg6LozTA8QF/
+URL:https://www.instagram.com/p/Dg6LozTA8QF/
+END:VEVENT
+BEGIN:VEVENT
 UID:reservadelpilar-2026-12-13-2026-12-13@salidas-de-aves
 DTSTAMP:20261209T114655Z
 DTSTART:20261213T120000Z
