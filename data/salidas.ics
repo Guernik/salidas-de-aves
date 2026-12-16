@@ -151,6 +151,20 @@ DESCRIPTION:Encuentro en 7 y 32 a las 7 h\; llegada a la laguna aprox. 7:10
 URL:https://www.instagram.com/p/Dggb_R3tq_K/
 END:VEVENT
 BEGIN:VEVENT
+UID:coalaplata-2026-12-19-2026-12-19@salidas-de-aves
+DTSTAMP:20261216T150645Z
+DTSTART:20261219T093000Z
+DTEND:20261219T123000Z
+SUMMARY:Salida de Observación - Terraplén costero\, Berisso (@coalaplata)
+LOCATION:Terraplén costero\, Berisso (punto de encuentro: Av. Montevideo y
+  32\, Berisso\, frente al histórico tanque de agua)
+DESCRIPTION:Encuentro 6:30 en el tanque de agua\, Montevideo y 32 (Berisso)
+ \; finaliza 11 h. Llevar libreta\, agua\, ropa cómoda\, gorra\, repelente
+  y equipo de mate. Quienes vayan en auto pueden avisar en los comentarios.
+ \nPublicación: https://www.instagram.com/p/DhA4xN_FrGp/
+URL:https://www.instagram.com/p/DhA4xN_FrGp/
+END:VEVENT
+BEGIN:VEVENT
 UID:coaloberia-2026-11-28-2026-11-28@salidas-de-aves
 DTSTAMP:20261124T221752Z
 DTSTART:20261128T113000Z
