@@ -97,6 +97,18 @@ DESCRIPTION:Actividad libre y gratuita\; inscripción obligatoria por formu
 URL:https://www.instagram.com/p/DhBk5NTPjww/
 END:VEVENT
 BEGIN:VEVENT
+UID:coa-ushuaia-2026-12-19-2026-12-19@salidas-de-aves
+DTSTAMP:20261217T181803Z
+DTSTART:20261219T120000Z
+DTEND:20261219T150000Z
+SUMMARY:Salida Mensual - Parque Nacional Tierra del Fuego (@coa.ushuaia)
+LOCATION:Centro de visitantes Alakush\, Parque Nacional Tierra del Fuego
+DESCRIPTION:Free activity\, half day\, no experience needed\; bring binocul
+ ars\, water\, sunscreen\, repellent and DNI\; TDF residents enter the park
+  free with DNI.\nPublicación: https://www.instagram.com/p/DhDzc8Ls0Zc/
+URL:https://www.instagram.com/p/DhDzc8Ls0Zc/
+END:VEVENT
+BEGIN:VEVENT
 UID:coabichofeo-2026-11-28-2026-11-28@salidas-de-aves
 DTSTAMP:20261126T015804Z
 DTSTART:20261128T120000Z
