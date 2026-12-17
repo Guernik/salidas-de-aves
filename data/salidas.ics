@@ -84,6 +84,19 @@ DESCRIPTION:Gratuita\, sin inscripción\, para todas las edades. Traer agua
 URL:https://www.instagram.com/p/DgipSn6PtJo/
 END:VEVENT
 BEGIN:VEVENT
+UID:coa-tataupa-2026-12-20-2026-12-20@salidas-de-aves
+DTSTAMP:20261216T213223Z
+DTSTART:20261220T100000Z
+DTEND:20261220T130000Z
+SUMMARY:Salida de observación de aves - Parque Nacional Chaco (@coa.tataup
+ a)
+LOCATION:Parque Nacional Chaco\, frente al Centro de Visitantes
+DESCRIPTION:Actividad libre y gratuita\; inscripción obligatoria por formu
+ lario (QR en el flyer)\; se suspende en caso de lluvia\; se comparte almue
+ rzo.\nPublicación: https://www.instagram.com/p/DhBk5NTPjww/
+URL:https://www.instagram.com/p/DhBk5NTPjww/
+END:VEVENT
+BEGIN:VEVENT
 UID:coabichofeo-2026-11-28-2026-11-28@salidas-de-aves
 DTSTAMP:20261126T015804Z
 DTSTART:20261128T120000Z
@@ -122,6 +135,19 @@ DESCRIPTION:Actividad libre y gratuita\; inscribirse en el formulario en la
   bio o escribir un mensaje para coordinar\; llevar protector solar y agua\
  ; sujeto al clima.\nPublicación: https://www.instagram.com/p/Dg-Yb8HxEs4/
 URL:https://www.instagram.com/p/Dg-Yb8HxEs4/
+END:VEVENT
+BEGIN:VEVENT
+UID:coacatamarca-2026-12-19-2026-12-19@salidas-de-aves
+DTSTAMP:20261216T222351Z
+DTSTART:20261219T093000Z
+DTEND:20261219T123000Z
+SUMMARY:Salida de Observación de Aves - Alijilán (@coacatamarca)
+LOCATION:Plaza Virgen del Valle\, Dique La Cañada (Alijilán)\, Catamarca
+DESCRIPTION:Meet at Plaza Virgen del Valle at 6:30\; until midday\; bring w
+ ater\, sun protection\, comfortable clothing\; no prior signup needed but 
+ confirming attendance is appreciated\; contact Gabriel 3834243849.\nPublic
+ ación: https://www.instagram.com/p/DhBqyO8hB2y/
+URL:https://www.instagram.com/p/DhBqyO8hB2y/
 END:VEVENT
 BEGIN:VEVENT
 UID:coagolondrinas-2026-12-12-2026-12-12@salidas-de-aves
