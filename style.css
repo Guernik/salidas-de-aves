@@ -286,6 +286,11 @@ main { padding-top: 20px; padding-bottom: 40px; }
 .contact-line a { font-weight: 700; overflow-wrap: anywhere; }
 
 .byline { font-size: 0.9rem; color: var(--ink-3); }
+.site-nav { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px; }
+.site-nav a { min-height: 40px; display: inline-flex; align-items: center; gap: 6px; color: var(--ink-3); font-size: 0.95rem; }
+.site-nav .nav-main { display: inline-block; padding-block: 6px; font: 700 1.2rem/1.3 var(--serif); color: var(--ink); text-decoration: underline; text-decoration-color: var(--rufous); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.site-nav .nav-main span { color: var(--rufous); }
+.site-nav .nav-main:hover { color: var(--rufous); }
 
 /* Footer */
 /* Same columns as .layout so the footer lines up with the pages and sidebar */
@@ -365,6 +370,22 @@ main { padding-top: 20px; padding-bottom: 40px; }
 .about section { display: flex; flex-direction: column; gap: 10px; padding-top: 20px; }
 .about h2 { margin: 0; font-size: 1.4rem; font-weight: 700; }
 .about p { color: var(--ink-2); }
+.me-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 10px; }
+.me-photos img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  padding: 6px;
+  border: 1px solid var(--dash);
+  background: #FFFFFF;
+  box-shadow: 0 2px 6px rgba(59, 47, 36, 0.12);
+  transform: rotate(var(--tilt, 0deg));
+}
+.shot { display: block; margin-top: 4px; padding: 14px 16px; border: 1px solid var(--rule-2); border-radius: 8px; overflow: hidden; background: #FFFFFF; box-shadow: 0 2px 6px rgba(59, 47, 36, 0.12); transition: box-shadow 0.15s ease; }
+.shot:hover { box-shadow: 0 4px 12px rgba(59, 47, 36, 0.18); }
+.shot img { display: block; width: 100%; height: auto; }
 .clubs-province h3 { margin: 0; font-size: 1.15rem; }
 .clubs-list { list-style: none; margin: 6px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 2px 20px; }
 .clubs-list li { min-height: 32px; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; color: var(--ink-2); }
