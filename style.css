@@ -284,6 +284,8 @@ main { padding-top: 20px; padding-bottom: 40px; }
 
 .contact-line { font-size: 0.95rem; color: var(--ink-3); }
 .contact-line a { font-weight: 700; overflow-wrap: anywhere; }
+.side-link { padding: 0 18px; }
+.side-link a { min-height: 40px; display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
 
 .byline { font-size: 0.9rem; color: var(--ink-3); }
 .site-nav { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px; }
