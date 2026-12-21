@@ -21,6 +21,20 @@ DESCRIPTION:Jornada de 12 a 19 hs\; avistaje de aves a las 16 hs junto al C
 URL:https://www.instagram.com/p/DgIS50NJT5k/
 END:VEVENT
 BEGIN:VEVENT
+UID:amigosdelarroyomartires-2026-12-27-2026-12-27@salidas-de-aves
+DTSTAMP:20261220T160451Z
+DTSTART:20261227T100000Z
+DTEND:20261227T130000Z
+SUMMARY:Safari de Aves en el Mártires (@amigosdelarroyomartires)
+LOCATION:Desembocadura del arroyo Mártires\, playa de estacionamiento (Av.
+  Santa Cruz)\, Posadas
+DESCRIPTION:Salida gratuita y abierta al público. Llevar sombrero\, repele
+ nte\, protector solar\, agua\, ropa de colores neutros y calzado cerrado. 
+ Organiza ADAM junto al COA Tangará.\nPublicación: https://www.instagram.
+ com/p/DhLSmKLGvVI/
+URL:https://www.instagram.com/p/DhLSmKLGvVI/
+END:VEVENT
+BEGIN:VEVENT
 UID:avesargentinas-2026-12-13-2026-12-13@salidas-de-aves
 DTSTAMP:20261210T215110Z
 DTSTART:20261213T120000Z
