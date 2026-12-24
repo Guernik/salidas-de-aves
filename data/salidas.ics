@@ -98,6 +98,20 @@ DESCRIPTION:Gratuita\, sin inscripción\, para todas las edades. Traer agua
 URL:https://www.instagram.com/p/DgipSn6PtJo/
 END:VEVENT
 BEGIN:VEVENT
+UID:coa-patodetorrente-2026-12-26-2026-12-26@salidas-de-aves
+DTSTAMP:20261223T234459Z
+DTSTART:20261226T200000Z
+DTEND:20261226T230000Z
+SUMMARY:Recorrido de observación de aves en el Paseo Botánico (@coa.patod
+ etorrente)
+LOCATION:Plaza San Martín\, Lago Puelo (luego Paseo Botánico)
+DESCRIPTION:Encuentro en la plaza San Martín\; tiempo de espera 5 minutos\
+ ; merienda compartida\, en caso de lluvia en Mesa 5 (Confitería dentro de
+ l Paseo Botánico).\nPublicación: https://www.instagram.com/p/DhT1orxhc-T
+ /
+URL:https://www.instagram.com/p/DhT1orxhc-T/
+END:VEVENT
+BEGIN:VEVENT
 UID:coa-tataupa-2026-12-20-2026-12-20@salidas-de-aves
 DTSTAMP:20261216T213223Z
 DTSTART:20261220T100000Z
@@ -174,6 +188,18 @@ DESCRIPTION:Meet at Plaza Virgen del Valle at 6:30\; until midday\; bring w
  confirming attendance is appreciated\; contact Gabriel 3834243849.\nPublic
  ación: https://www.instagram.com/p/DhBqyO8hB2y/
 URL:https://www.instagram.com/p/DhBqyO8hB2y/
+END:VEVENT
+BEGIN:VEVENT
+UID:coaelchalten-2026-12-26-2026-12-26@salidas-de-aves
+DTSTAMP:20261224T013421Z
+DTSTART:20261226T190000Z
+DTEND:20261226T220000Z
+SUMMARY:Salida de observación de aves ¡Última del año! (@coaelchalten)
+LOCATION:Laguna Condor (tranquera)\, El Chaltén
+DESCRIPTION:Actividad con inscripción previa (cupos cerrados). Traer agua 
+ y vianda\; calzado de trekking y abrigo.\nPublicación: https://www.instag
+ ram.com/p/DhUCJnITR57/
+URL:https://www.instagram.com/p/DhUCJnITR57/
 END:VEVENT
 BEGIN:VEVENT
 UID:coagolondrinas-2026-12-12-2026-12-12@salidas-de-aves
