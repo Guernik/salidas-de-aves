@@ -522,7 +522,12 @@ async function main() {
   $('#province').closest('.field').hidden = !state.profiles.length;
   fillClubs();
 
-  document.querySelectorAll('.tab').forEach((b) => b.addEventListener('click', () => setView(b.dataset.view)));
+  for (const b of document.querySelectorAll('.tab')) {
+    const count = $('.tab-count', b);
+    count.textContent = state.outings.filter((o) => inView(o, b.dataset.view)).length;
+    count.hidden = false;
+    b.addEventListener('click', () => setView(b.dataset.view));
+  }
   $('#province').addEventListener('input', () => {
     fillClubs();
     render();

@@ -15,6 +15,7 @@
   --sage-wash: #EEF0E6;
   --sage-rule: #C6CDB5;
   --rufous: #A04E23;
+  --rufous-wash: #F1E1D3;
   --serif: 'Alegreya', Georgia, serif;
   --sans: 'Alegreya Sans', system-ui, sans-serif;
   --hand: 'Patrick Hand', 'Segoe Print', cursive;
@@ -96,9 +97,16 @@ main { padding-top: 20px; padding-bottom: 40px; }
   color: var(--ink-3);
   font: 500 1.2rem var(--serif);
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
 }
 .tab:hover { color: var(--ink); }
 .tab[aria-pressed="true"] { background: var(--sheet); border-color: var(--rule-2); box-shadow: none; color: var(--ink); font-weight: 700; }
+.tab-count { padding: 4px 8px; border-radius: 999px; background: var(--rufous-wash); color: var(--rufous); font: 700 0.85rem/1 var(--sans); font-variant-numeric: tabular-nums; }
+.tab[aria-pressed="true"] .tab-count { background: var(--rufous); color: var(--sheet); }
 #count { grid-area: count; justify-self: end; padding-bottom: 10px; text-align: right; font-size: 0.95rem; color: var(--ink-3); }
 
 .toolbar {
