@@ -315,6 +315,45 @@ DESCRIPTION:Incluye acampe. No se indica punto de encuentro\, costo ni cóm
 URL:https://www.instagram.com/p/Dg6LozTA8QF/
 END:VEVENT
 BEGIN:VEVENT
+UID:coazorzalcolorado-2027-01-09-2027-01-09@salidas-de-aves
+DTSTAMP:20261230T163353Z
+DTSTART:20270109T210000Z
+DTEND:20270110T000000Z
+SUMMARY:Avistaje de aves para pichones (@coazorzalcolorado)
+LOCATION:Finky\, Vicente López y San Basilio\, Turdera (also Reserva Munic
+ ipal Santa Catalina\, Garibaldi 2348\, Llavallol on 16 Jan and 27 Feb)
+DESCRIPTION:Salida gratuita dirigida a infancias\; traer a los pichones a r
+ ecorrer y aprender sobre aves. Más info en la agenda completa del perfil.
+ \nPublicación: https://www.instagram.com/p/DhlF3lfllGZ/
+URL:https://www.instagram.com/p/DhlF3lfllGZ/
+END:VEVENT
+BEGIN:VEVENT
+UID:coazorzalcolorado-2027-01-09-2027-01-16@salidas-de-aves
+DTSTAMP:20261230T163353Z
+DTSTART:20270116T210000Z
+DTEND:20270117T000000Z
+SUMMARY:Avistaje de aves para pichones (@coazorzalcolorado)
+LOCATION:Finky\, Vicente López y San Basilio\, Turdera (also Reserva Munic
+ ipal Santa Catalina\, Garibaldi 2348\, Llavallol on 16 Jan and 27 Feb)
+DESCRIPTION:Salida gratuita dirigida a infancias\; traer a los pichones a r
+ ecorrer y aprender sobre aves. Más info en la agenda completa del perfil.
+ \nPublicación: https://www.instagram.com/p/DhlF3lfllGZ/
+URL:https://www.instagram.com/p/DhlF3lfllGZ/
+END:VEVENT
+BEGIN:VEVENT
+UID:coazorzalcolorado-2027-01-09-2027-02-27@salidas-de-aves
+DTSTAMP:20261230T163353Z
+DTSTART:20270227T210000Z
+DTEND:20270228T000000Z
+SUMMARY:Avistaje de aves para pichones (@coazorzalcolorado)
+LOCATION:Finky\, Vicente López y San Basilio\, Turdera (also Reserva Munic
+ ipal Santa Catalina\, Garibaldi 2348\, Llavallol on 16 Jan and 27 Feb)
+DESCRIPTION:Salida gratuita dirigida a infancias\; traer a los pichones a r
+ ecorrer y aprender sobre aves. Más info en la agenda completa del perfil.
+ \nPublicación: https://www.instagram.com/p/DhlF3lfllGZ/
+URL:https://www.instagram.com/p/DhlF3lfllGZ/
+END:VEVENT
+BEGIN:VEVENT
 UID:reservadelpilar-2026-12-13-2026-12-13@salidas-de-aves
 DTSTAMP:20261209T114655Z
 DTSTART:20261213T120000Z
